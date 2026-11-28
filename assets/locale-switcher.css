@@ -1,0 +1,207 @@
+.glovario-locale-switcher {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.4rem;
+}
+
+.glovario-locale-switcher__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	padding: 0.35em 0.7em;
+	border: 1px solid currentcolor;
+	border-radius: 999px;
+	text-decoration: none;
+}
+
+.glovario-locale-switcher__link.is-active {
+	border-color: #1d2327;
+	background: #1d2327;
+	color: #fff;
+}
+
+.glovario-locale-switcher__flag,
+.glovario-global-locale-switcher__flag {
+	display: inline-grid;
+	place-items: center;
+	flex: 0 0 auto;
+	line-height: 1;
+}
+
+.glovario-locale-switcher__flag--code,
+.glovario-global-locale-switcher__flag--code {
+	border-radius: 0.25em;
+	background: #e2e8f0;
+	color: #1e293b;
+	font-size: 0.64em;
+	font-weight: 700;
+	letter-spacing: 0.02em;
+}
+
+.glovario-locale-switcher__flag--code {
+	min-width: 2em;
+	min-height: 1.5em;
+}
+
+.glovario-locale-switcher-notice {
+	padding: 0.75rem;
+	border: 1px dashed #8c8f94;
+}
+
+.glovario-global-locale-switcher {
+	position: fixed;
+	z-index: 99998;
+	top: max(1rem, env(safe-area-inset-top));
+	right: max(1rem, env(safe-area-inset-right));
+	box-sizing: border-box;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+	font-size: 16px;
+	line-height: 1.35;
+}
+
+.admin-bar .glovario-global-locale-switcher {
+	top: calc(32px + 1rem);
+}
+
+/* Room for the flag in the header on wider screens; phones use a corner. */
+@media screen and (min-width: 783px) {
+
+	body.glovario-global-locale-switcher-enabled :where(.wp-site-blocks > header:first-of-type, header[role="banner"]:first-of-type, #masthead) {
+		box-sizing: border-box;
+		padding-right: max(4.75rem, calc(4rem + env(safe-area-inset-right)));
+	}
+}
+
+.glovario-global-locale-switcher *,
+.glovario-global-locale-switcher *::before,
+.glovario-global-locale-switcher *::after {
+	box-sizing: border-box;
+}
+
+.glovario-global-locale-switcher .screen-reader-text {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	border: 0;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.glovario-global-locale-switcher details {
+	position: relative;
+}
+
+.glovario-global-locale-switcher summary {
+	display: grid;
+	place-items: center;
+	width: 2.65rem;
+	height: 2.65rem;
+	margin: 0;
+	padding: 0;
+	border: 1px solid rgb(15 23 42 / 16%);
+	border-radius: 50%;
+	background: rgb(255 255 255 / 96%);
+	box-shadow: 0 4px 16px rgb(15 23 42 / 18%);
+	color: #0f172a;
+	cursor: pointer;
+	font-size: 1.35rem;
+	list-style: none;
+}
+
+.glovario-global-locale-switcher summary::-webkit-details-marker {
+	display: none;
+}
+
+.glovario-global-locale-switcher summary:hover {
+	border-color: rgb(15 23 42 / 35%);
+	box-shadow: 0 6px 20px rgb(15 23 42 / 24%);
+}
+
+.glovario-global-locale-switcher summary:focus-visible {
+	outline: 3px solid #2563eb;
+	outline-offset: 3px;
+}
+
+.glovario-global-locale-switcher__flag {
+	width: 1.65rem;
+	height: 1.65rem;
+	font-size: 1.3rem;
+}
+
+.glovario-global-locale-switcher__flag--code {
+	font-size: 0.65rem;
+}
+
+.glovario-global-locale-switcher__menu {
+	position: absolute;
+	top: calc(100% + 0.55rem);
+	right: 0;
+	display: grid;
+	width: max-content;
+	min-width: 12rem;
+	max-width: min(19rem, calc(100vw - 2rem));
+	max-height: min(24rem, calc(100vh - 6rem));
+	margin: 0;
+	padding: 0.4rem;
+	overflow: auto;
+	border: 1px solid rgb(15 23 42 / 14%);
+	border-radius: 0.7rem;
+	background: #fff;
+	box-shadow: 0 14px 35px rgb(15 23 42 / 22%);
+	color: #0f172a;
+}
+
+.glovario-global-locale-switcher__option {
+	display: grid;
+	grid-template-columns: 1.8rem minmax(0, 1fr);
+	align-items: center;
+	gap: 0.55rem;
+	min-height: 2.5rem;
+	padding: 0.45rem 0.65rem;
+	border-radius: 0.45rem;
+	color: #0f172a;
+	font-size: 0.9rem;
+	font-weight: 500;
+	text-align: left;
+	text-decoration: none;
+}
+
+.glovario-global-locale-switcher__option:hover,
+.glovario-global-locale-switcher__option:focus-visible {
+	background: #f1f5f9;
+	color: #0f172a;
+	outline: none;
+}
+
+.glovario-global-locale-switcher__option:focus-visible {
+	box-shadow: inset 0 0 0 2px #2563eb;
+}
+
+.glovario-global-locale-switcher__option.is-active {
+	background: #eff6ff;
+	color: #1d4ed8;
+	font-weight: 700;
+}
+
+/*
+ * Phones: themes put their menu toggle in the top-right corner, so the flag
+ * floats in the bottom-right corner instead and its menu opens upward.
+ */
+@media screen and (max-width: 782px) {
+
+	.glovario-global-locale-switcher,
+	.admin-bar .glovario-global-locale-switcher {
+		top: auto;
+		right: max(0.75rem, env(safe-area-inset-right));
+		bottom: max(0.75rem, env(safe-area-inset-bottom));
+	}
+
+	.glovario-global-locale-switcher__menu {
+		top: auto;
+		bottom: calc(100% + 0.55rem);
+	}
+}

@@ -1,0 +1,336 @@
+.glovario-make-variable {
+	box-sizing: border-box;
+	width: min(36rem, calc(100vw - 2rem));
+	margin: auto; /* Centred even under CSS resets that zero dialog margins (Elementor). */
+	max-height: calc(100vh - 2rem);
+	padding: 1.5rem;
+	border: 0;
+	border-radius: 8px;
+	box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+	background: #fff;
+	color: #1e1e1e;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+	font-size: 13px;
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: start;
+	overflow-wrap: anywhere;
+}
+
+.glovario-make-variable::backdrop {
+	background: rgba(0, 0, 0, 0.45);
+}
+
+.glovario-make-variable h2 {
+	margin: 0 0 0.75rem;
+	padding: 0;
+	color: #1d2327;
+	font-family: inherit;
+	font-size: 1.3em;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+/*
+ * The same fields as in WordPress admin, also where the admin form styles are
+ * not loaded (Beaver Builder's and Elementor's front-end editors).
+ */
+.glovario-make-variable input[type="text"],
+.glovario-make-variable input[type="search"],
+.glovario-make-variable input[type="datetime-local"],
+.glovario-make-variable select,
+.glovario-make-variable textarea {
+	box-sizing: border-box;
+	min-height: 40px;
+	margin: 0;
+	padding: 0 12px;
+	border: 1px solid #949494;
+	border-radius: 2px;
+	background-color: #fff;
+	box-shadow: none;
+	color: #1e1e1e;
+	font-family: inherit;
+	font-size: 14px;
+	font-weight: 400;
+	line-height: normal;
+}
+
+.glovario-make-variable select {
+	padding-inline-end: 24px;
+}
+
+.glovario-make-variable textarea {
+	min-height: 0;
+	padding: 8px 12px;
+	line-height: 20px;
+}
+
+.glovario-make-variable input[type="text"]:focus,
+.glovario-make-variable input[type="search"]:focus,
+.glovario-make-variable input[type="datetime-local"]:focus,
+.glovario-make-variable select:focus,
+.glovario-make-variable textarea:focus {
+	border-color: var(--wp-admin-theme-color, #3858e9);
+	box-shadow: 0 0 0 1px var(--wp-admin-theme-color, #3858e9);
+	outline: 2px solid transparent;
+}
+
+.glovario-make-variable__field label {
+	display: block;
+	margin-bottom: 0.25rem;
+	font-weight: 600;
+}
+
+.glovario-make-variable__field input,
+.glovario-make-variable__field select,
+.glovario-make-variable__field textarea {
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 100%;
+}
+
+.glovario-make-variable__help {
+	display: block;
+	margin-top: 0.25rem;
+	color: #50575e;
+}
+
+.glovario-make-variable__error {
+	color: #b32d2e;
+	font-weight: 600;
+}
+
+.glovario-make-variable__actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 0;
+}
+
+.glovario-make-variable-menu {
+	position: absolute;
+	z-index: 100100;
+	padding: 4px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+	background: #fff;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+}
+
+.glovario-make-variable-menu button {
+	display: block;
+	width: 100%;
+	padding: 6px 12px;
+	text-align: start;
+	border: 0;
+	background: transparent;
+	color: #1e1e1e;
+	font: inherit;
+	cursor: pointer;
+}
+
+.glovario-make-variable-menu button:hover,
+.glovario-make-variable-menu button:focus {
+	background: #2271b1;
+	color: #fff;
+}
+
+.glovario-make-variable__results {
+	max-height: 18rem;
+	margin: 0 0 1rem;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.glovario-make-variable__results li {
+	margin: 0;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.glovario-make-variable__results li:last-child {
+	border-bottom: 0;
+}
+
+.glovario-make-variable__result {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 0.75rem;
+	align-items: baseline;
+	width: 100%;
+	padding: 0.5rem 0.75rem;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	font: inherit;
+	text-align: start;
+	cursor: pointer;
+}
+
+.glovario-make-variable__result:hover,
+.glovario-make-variable__result:focus {
+	background: #f0f6fc;
+}
+
+.glovario-make-variable__result span {
+	color: #50575e;
+}
+
+.glovario-make-variable__schedule {
+	margin: 1em 0;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.glovario-make-variable__schedule summary {
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.glovario-make-variable__dates {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+	gap: 0 1rem;
+}
+
+.glovario-make-variable__insert-as {
+	margin: 1em 0;
+	padding: 0;
+	border: 0;
+}
+
+.glovario-make-variable__insert-as legend {
+	margin-bottom: 0.25rem;
+	padding: 0;
+	font-weight: 600;
+}
+
+.glovario-make-variable__insert-as label {
+	margin-right: 1rem;
+}
+
+.glovario-make-variable__occurrences {
+	max-height: 12rem;
+	margin: 0 0 1rem;
+	padding: 0.5rem 0.75rem 0.5rem 2rem;
+	overflow-y: auto;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.glovario-make-variable__languages {
+	margin: 1em 0;
+	padding: 0.5rem 0.75rem;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+}
+
+.glovario-make-variable__languages summary {
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.glovario-make-variable__result .glovario-make-variable__value {
+	flex-basis: 100%;
+	color: #1e1e1e;
+}
+
+.glovario-make-variable__choices {
+	margin: 0.5em 0;
+	padding: 0;
+	border: 0;
+}
+
+.glovario-make-variable__choices legend {
+	padding: 0;
+	font-weight: 600;
+}
+
+.glovario-make-variable__choices label {
+	display: inline-block;
+	margin-right: 1rem;
+}
+
+/* Elementor 4 atomic widgets: buttons added to the TipTap toolbar. */
+.glovario-atomic-button > span {
+	display: block;
+	width: 16px;
+	height: 16px;
+	background-color: currentcolor;
+	-webkit-mask: url(icons/make-variable.svg) no-repeat center / 16px 16px;
+	mask: url(icons/make-variable.svg) no-repeat center / 16px 16px;
+}
+
+.glovario-atomic-button--insert > span {
+	-webkit-mask-image: url(icons/insert-variable.svg);
+	mask-image: url(icons/insert-variable.svg);
+}
+
+/* TinyMCE toolbar icons (Classic Editor and builders). */
+.mce-ico.mce-i-glovario-make-variable::before,
+.mce-ico.mce-i-glovario-insert-variable::before {
+	content: "";
+	display: block;
+	width: 20px;
+	height: 20px;
+	background-color: currentcolor;
+	-webkit-mask: url(icons/make-variable.svg) no-repeat center / 20px 20px;
+	mask: url(icons/make-variable.svg) no-repeat center / 20px 20px;
+}
+
+.mce-ico.mce-i-glovario-insert-variable::before {
+	-webkit-mask-image: url(icons/insert-variable.svg);
+	mask-image: url(icons/insert-variable.svg);
+}
+
+.glovario-make-variable__occurrences {
+	list-style: none;
+	padding-left: 0.75rem;
+}
+
+.glovario-make-variable__page {
+	font-weight: 600;
+}
+
+.glovario-make-variable__matches {
+	margin: 0.25rem 0 0.75rem 1.5rem;
+	padding: 0;
+	list-style: none;
+}
+
+.glovario-make-variable__matches li {
+	margin: 0.25rem 0;
+}
+
+.glovario-make-variable__matches mark {
+	padding: 0 2px;
+	border-radius: 2px;
+	background: #fff3a8;
+	color: inherit;
+}
+
+/* A page with only some places selected. */
+.glovario-make-variable input[type="checkbox"]:indeterminate::before {
+	content: "";
+	display: block;
+	float: none;
+	width: 0.5rem;
+	height: 2px;
+	margin: 6px auto 0;
+	background: var(--wp-admin-theme-color, #2271b1);
+}
+
+.glovario-make-variable__failures {
+	margin: 0 0 1em 1.25em;
+	list-style: disc;
+	color: #b32d2e;
+}
+
+.glovario-make-variable__limit {
+	padding: 0.5rem 0.75rem;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+}

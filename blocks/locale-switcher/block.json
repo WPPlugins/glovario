@@ -1,0 +1,20 @@
+{
+  "apiVersion": 3,
+  "name": "glovario/locale-switcher",
+  "version": "1.0.0",
+  "title": "Glovario Language Switcher",
+  "category": "widgets",
+  "icon": "translation",
+  "description": "Switch the WordPress request locale and Site Variables in standalone mode.",
+  "textdomain": "glovario",
+  "attributes": {
+    "showCodes": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js"
+}

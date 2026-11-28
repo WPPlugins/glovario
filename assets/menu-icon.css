@@ -1,0 +1,7 @@
+/* Admin menu icon: the logo as a mask, in the menu colors. */
+#adminmenu li[id="toplevel_page_glovario"] .wp-menu-image::before {
+	content: "";
+	background-color: currentcolor;
+	-webkit-mask: url(icons/menu.svg) no-repeat center / 20px 20px;
+	mask: url(icons/menu.svg) no-repeat center / 20px 20px;
+}

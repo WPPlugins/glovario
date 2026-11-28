@@ -1,0 +1,8 @@
+.glovario-block-placeholder .components-combobox-control {
+	width: 100%;
+	max-width: 32rem;
+}
+
+.glovario-block-management-links a + a {
+	margin-left: 10px;
+}

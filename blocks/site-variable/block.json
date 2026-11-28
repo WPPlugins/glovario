@@ -1,0 +1,30 @@
+{
+  "apiVersion": 3,
+  "name": "glovario/site-variable",
+  "version": "1.0.0",
+  "title": "Site Variable",
+  "category": "widgets",
+  "icon": "database",
+  "description": "Display the current value of a Glovario variable.",
+  "textdomain": "glovario",
+  "attributes": {
+    "key": {
+      "type": "string",
+      "default": "",
+      "role": "content"
+    },
+    "dateFormat": {
+      "type": "string",
+      "default": "long"
+    },
+    "imageSize": {
+      "type": "string",
+      "default": "full"
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./editor.css"
+}

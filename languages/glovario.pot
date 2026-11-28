@@ -1,0 +1,2656 @@
+# Copyright (C) 2026 BottegaWP
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Glovario – Reusable Site Content 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/glovario\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-10-16T15:32:58+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: glovario\n"
+
+#. Plugin Name of the plugin
+#: glovario.php
+msgid "Glovario – Reusable Site Content"
+msgstr ""
+
+#. Description of the plugin
+#: glovario.php
+msgid ""
+"Define reusable site content once and render it anywhere with a shortcode or "
+"block."
+msgstr ""
+
+#. Author of the plugin
+#: glovario.php
+msgid "BottegaWP"
+msgstr ""
+
+#: src/Admin/AdminController.php:134 src/Admin/TransferAdmin.php:136
+#: src/Admin/ValueEditor.php:169 src/Admin/ValueEditor.php:175
+#: src/Frontend/SlugFollow.php:364
+msgid "You do not have permission to manage Site Variables."
+msgstr ""
+
+#: src/Admin/AdminController.php:97
+msgid ""
+"Revert only the changes recorded in this entry? Later non-conflicting edits "
+"will be preserved."
+msgstr ""
+
+#: src/Admin/AdminController.php:523
+#: src/Admin/ContentConversionAdmin.php:109 src/Admin/OverviewAdmin.php:84
+#: src/Admin/TitleEditorIntegration.php:41
+#: src/Admin/TitleEditorIntegration.php:83 src/Admin/UsageAdmin.php:51
+msgid "Variable"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:109
+#: src/Admin/TitleEditorIntegration.php:42
+#: src/Admin/TitleEditorIntegration.php:85
+msgid "Select a variable"
+msgstr ""
+
+#: src/Admin/AdminController.php:269 src/Admin/AdminController.php:741
+msgid "Key"
+msgstr ""
+
+#: src/Admin/AdminController.php:268 src/Admin/AdminController.php:740
+#: src/Admin/ValueEditor.php:78 src/Editor/SelectionVariables.php:561
+msgid "Label"
+msgstr ""
+
+#: src/Admin/AdminController.php:270 src/Admin/AdminController.php:523
+#: src/Admin/AdminController.php:760 src/Admin/UsageAdmin.php:51
+#: src/Editor/SelectionVariables.php:564
+msgid "Type"
+msgstr ""
+
+#: src/Usage/UsageScanner.php:64
+msgid "Base value"
+msgstr ""
+
+#: src/Admin/AdminController.php:775 src/Admin/CategoryAdmin.php:56
+#: src/Admin/CategoryAdmin.php:68
+msgid "Description"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:263
+msgid "Rule name"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:265
+#: src/Admin/RuleAdmin.php:267 src/Admin/ValueEditor.php:164
+msgid "Alternative value"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:137
+msgid "Status"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:270
+msgid "Priority"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:272
+#: src/Editor/SelectionVariables.php:590
+msgid "Active from"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:273
+#: src/Editor/SelectionVariables.php:591
+msgid "Active until"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:94
+#: src/Admin/RuleAdmin.php:269
+msgid "Enabled"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:94
+#: src/Admin/ValueEditor.php:162
+msgid "Disabled"
+msgstr ""
+
+#: src/Admin/AdminController.php:536
+#: src/Admin/RuleAdmin.php:96
+msgid "(empty)"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:459
+#: src/Admin/RuleAdmin.php:451
+msgid "You do not have permission to use this feature."
+msgstr ""
+
+#: src/Admin/AdminController.php:95
+msgid "Copied"
+msgstr ""
+
+#: src/Admin/AdminController.php:96
+msgid "Delete this item? Existing usages may no longer resolve."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:580
+msgid "Loading…"
+msgstr ""
+
+#. translators: %s: conditional rule name.
+#: src/Admin/RuleAdmin.php:87
+#: src/Admin/RuleAdmin.php:221 src/Admin/ValueEditor.php:126
+#: src/Usage/UsageScanner.php:79
+msgid "Unnamed rule"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:63 src/ImportExport/JsonTransferService.php:55
+msgid "Select a supported export format."
+msgstr ""
+
+#: src/ImportExport/JsonTransferService.php:76
+msgid "Upload a supported import file."
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:329
+msgid "Default Glovario locale"
+msgstr ""
+
+#: src/Repository/VariableRepository.php:120
+#: src/Repository/VariableRepository.php:156
+msgid ""
+"Keys beginning with glovario_builtin_ are reserved for read-only built-in "
+"variables."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:232
+#: src/Repository/VariableRepository.php:123
+#: src/Repository/VariableRepository.php:160
+msgid "A variable with this key already exists."
+msgstr ""
+
+#: src/Admin/AdminController.php:550 src/Admin/AdminController.php:661
+#: src/Admin/AdminController.php:718 src/Admin/AdminController.php:859
+#: src/Admin/AdminController.php:973 src/Admin/AdminController.php:1022
+#: src/Admin/ContentConversionAdmin.php:74 src/Admin/RuleAdmin.php:334
+#: src/Editor/SelectionVariables.php:444 src/Editor/SelectionVariables.php:499
+#: src/Repository/VariableRepository.php:153
+#: src/Repository/VariableRepository.php:192
+msgid "Variable not found."
+msgstr ""
+
+#: src/Repository/VariableRepository.php:141
+msgid "The variable could not be saved."
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:102
+#: src/Editor/SelectionVariables.php:585
+msgid "Shortcode"
+msgstr ""
+
+#: src/Admin/AdminController.php:771 src/Admin/ValueEditor.php:117
+#: src/Editor/SelectionVariables.php:565
+msgid "Value"
+msgstr ""
+
+#: src/Admin/AdminController.php:275 src/Admin/AdminController.php:523
+#: src/Admin/CategoryAdmin.php:68 src/Admin/OverviewAdmin.php:84
+#: src/Admin/UsageAdmin.php:51 src/Admin/ValueEditor.php:78
+msgid "Actions"
+msgstr ""
+
+#: src/Admin/AdminController.php:308 src/Admin/CategoryAdmin.php:87
+#: src/Admin/OverviewAdmin.php:99 src/Admin/RuleAdmin.php:111
+msgid "Edit"
+msgstr ""
+
+#: src/Admin/AdminController.php:313 src/Admin/CategoryAdmin.php:87
+#: src/Admin/RuleAdmin.php:115
+msgid "Delete"
+msgstr ""
+
+#: src/Admin/AdminController.php:778
+msgid "Update Variable"
+msgstr ""
+
+#: src/Admin/AdminController.php:778 src/Admin/OverviewAdmin.php:76
+msgid "Add Variable"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:223
+msgid "Choose a valid variable type."
+msgstr ""
+
+#: src/Admin/AdminController.php:54 src/Admin/AdminController.php:62
+#: src/Admin/AdminController.php:229 src/Admin/ValueEditor.php:65
+msgid "Site Variables"
+msgstr ""
+
+#: src/Admin/AdminController.php:89 src/Admin/ImageField.php:31
+msgid "Choose image"
+msgstr ""
+
+#: src/Admin/AdminController.php:90 src/Admin/ImageField.php:31
+msgid "Change image"
+msgstr ""
+
+#. translators: %s: alternative text of the chosen image.
+#: src/Admin/AdminController.php:92 src/Admin/ImageField.php:39
+#, php-format
+msgid "Alt text: %s"
+msgstr ""
+
+#: src/Admin/AdminController.php:93 src/Admin/ImageField.php:41
+msgid "No alt text."
+msgstr ""
+
+#: src/Admin/AdminController.php:94
+msgid "Use this image"
+msgstr ""
+
+#: src/Admin/AdminController.php:108
+msgid "Manage variables"
+msgstr ""
+
+#: src/Admin/AdminController.php:230
+msgid "Add New Variable"
+msgstr ""
+
+#: src/Admin/AdminController.php:232
+msgid ""
+"Reusable site content for shortcodes, blocks, and theme code. Do not store "
+"passwords, API keys, or other secrets here."
+msgstr ""
+
+#: src/Admin/AdminController.php:245 src/Admin/ValueEditor.php:69
+#: src/Editor/SelectionVariables.php:579
+msgid "Search variables"
+msgstr ""
+
+#: src/Admin/AdminController.php:247
+msgid "Filter by category"
+msgstr ""
+
+#: src/Admin/AdminController.php:248
+msgid "All categories"
+msgstr ""
+
+#: src/Admin/AdminController.php:248 src/Admin/AdminController.php:765
+#: src/Admin/CategorySelector.php:18 src/Rest/VariablesController.php:194
+#: blocks/site-variable/index.js:45
+msgid "Uncategorized"
+msgstr ""
+
+#: src/Admin/AdminController.php:253
+msgid "Filter by variable type"
+msgstr ""
+
+#: src/Admin/AdminController.php:254
+msgid "All variable types"
+msgstr ""
+
+#: src/Admin/AdminController.php:259
+msgid "Filter"
+msgstr ""
+
+#: src/Admin/AdminController.php:263
+msgid "Clear filters"
+msgstr ""
+
+#: src/Admin/AdminController.php:271 src/Admin/AdminController.php:765
+#: src/Admin/OverviewAdmin.php:84 src/Editor/SelectionVariables.php:582
+msgid "Category"
+msgstr ""
+
+#: src/Admin/AdminController.php:272
+msgid "Value preview"
+msgstr ""
+
+#: src/Admin/AdminController.php:273 src/Admin/AdminController.php:523
+msgid "References"
+msgstr ""
+
+#: src/Admin/AdminController.php:274 src/Admin/OverviewAdmin.php:84
+msgid "Last updated"
+msgstr ""
+
+#: src/Admin/AdminController.php:279
+msgid "No variables match the current search and filters."
+msgstr ""
+
+#: src/Admin/AdminController.php:279
+msgid "No Site Variables yet. Add your first variable to get started."
+msgstr ""
+
+#: src/Admin/AdminController.php:293 src/Admin/AdminController.php:536
+msgid "Copy Shortcode"
+msgstr ""
+
+#: src/Admin/AdminController.php:293 src/Admin/AdminController.php:536
+msgid "Copy Token"
+msgstr ""
+
+#: src/Admin/AdminController.php:313
+msgid ""
+"Delete this variable? If it is used somewhere, you will first see where and "
+"choose what happens to those references."
+msgstr ""
+
+#: src/Admin/AdminController.php:346
+msgid "Title integration"
+msgstr ""
+
+#. translators: %s: number of published titles.
+#: src/Admin/AdminController.php:355
+#, php-format
+msgid ""
+"%s published title contains Site Variables and shows the shortcode to "
+"visitors while title integration is off."
+msgid_plural ""
+"%s published titles contain Site Variables and show the shortcode to "
+"visitors while title integration is off."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %s: number of further titles not listed.
+#. translators: %s: number of further redirects not listed.
+#. translators: %s: number of further addresses not listed.
+#: src/Admin/AdminController.php:363 src/Admin/AdminController.php:394
+#: src/Frontend/SlugFollow.php:347
+#, php-format
+msgid "And %s more."
+msgstr ""
+
+#. translators: %s: number of published titles.
+#: src/Admin/AdminController.php:370
+#, php-format
+msgid ""
+"Turn off title integration? %s published title contains Site Variables and "
+"will show the shortcode to visitors."
+msgid_plural ""
+"Turn off title integration? %s published titles contain Site Variables and "
+"will show the shortcode to visitors."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/AdminController.php:373
+msgid "Resolve Site Variable shortcodes in frontend post and page titles."
+msgstr ""
+
+#: src/Admin/AdminController.php:374
+msgid ""
+"When enabled, the post editor includes a Site Variables panel for inserting "
+"a selected shortcode into the title. The raw shortcode remains visible while "
+"editing."
+msgstr ""
+
+#: src/Admin/AdminController.php:375
+msgid "Data retention"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/AdminController.php:376
+msgid "Delete all Glovario data when the plugin is uninstalled."
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/AdminController.php:377
+msgid "Off by default. Deactivation never deletes data."
+msgstr ""
+
+#. translators: %s: number of earlier page addresses. Glovario is the product name; do not translate it.
+#: src/Admin/AdminController.php:384
+#, php-format
+msgid "%s earlier page address redirects to its page through Glovario."
+msgid_plural ""
+"%s earlier page addresses redirect to their pages through Glovario."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/AdminController.php:387
+msgid ""
+"WordPress does not redirect earlier page addresses by itself, so Glovario "
+"does it for pages whose address changed with a variable's value. Deleting "
+"all data removes these redirects. To keep them, recreate them with a "
+"redirection plugin or your server's redirect rules:"
+msgstr ""
+
+#: src/Admin/AdminController.php:397
+msgid ""
+"Earlier addresses of posts are redirected by WordPress itself and are not "
+"affected."
+msgstr ""
+
+#: src/Admin/AdminController.php:400
+msgid "Save settings"
+msgstr ""
+
+#: src/Admin/AdminController.php:411
+msgid "Write it once. Change it everywhere."
+msgstr ""
+
+#: src/Admin/AdminController.php:413
+msgid "Create a variable"
+msgstr ""
+
+#: src/Admin/AdminController.php:413
+msgid ""
+"Add one here, or select any text in the block editor, Classic Editor, "
+"Elementor, or Beaver Builder and click Make variable."
+msgstr ""
+
+#: src/Admin/AdminController.php:414
+msgid "Use it anywhere"
+msgstr ""
+
+#: src/Admin/AdminController.php:414
+msgid ""
+"Click Insert variable in any editor, use the Site Variable block, or paste "
+"its shortcode."
+msgstr ""
+
+#: src/Admin/AdminController.php:415
+msgid "Edit it once"
+msgstr ""
+
+#: src/Admin/AdminController.php:415
+msgid ""
+"Change the value here and every page, title, and menu that uses it updates "
+"at once."
+msgstr ""
+
+#: src/Admin/AdminController.php:418
+msgid "Add your first variable"
+msgstr ""
+
+#: src/Admin/AdminController.php:422
+msgid "Create example variables"
+msgstr ""
+
+#: src/Admin/AdminController.php:438
+msgid "Company name"
+msgstr ""
+
+#: src/Admin/AdminController.php:438
+msgid "Example Company"
+msgstr ""
+
+#: src/Admin/AdminController.php:439
+msgid "Phone number"
+msgstr ""
+
+#: src/Admin/AdminController.php:440
+msgid "Contact email"
+msgstr ""
+
+#: src/Admin/AdminController.php:441
+msgid "Address"
+msgstr ""
+
+#: src/Admin/AdminController.php:441
+msgid ""
+"123 Example Street\n"
+"Example City"
+msgstr ""
+
+#: src/Admin/AdminController.php:442
+msgid "Opening hours"
+msgstr ""
+
+#: src/Admin/AdminController.php:442
+msgid "Mon–Fri 9:00–18:00"
+msgstr ""
+
+#. translators: %d: number of example variables created.
+#: src/Admin/AdminController.php:453
+#, php-format
+msgid "%d example variable created. Edit it to match your site."
+msgid_plural "%d example variables created. Edit them to match your site."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/AdminController.php:465
+msgid "Examples"
+msgstr ""
+
+#: src/Admin/AdminController.php:485
+msgid "Example created by the first-run guide. Edit or delete it at any time."
+msgstr ""
+
+#: src/Admin/AdminController.php:510
+msgid "Already using this text on your site?"
+msgstr ""
+
+#: src/Admin/AdminController.php:510
+msgid ""
+"Review exact matches and selectively convert supported content into variable "
+"references."
+msgstr ""
+
+#: src/Admin/AdminController.php:510 src/Admin/ContentConversionAdmin.php:46
+msgid "Find matching content"
+msgstr ""
+
+#: src/Admin/AdminController.php:521 src/Admin/OverviewAdmin.php:55
+msgid "Built-in variables"
+msgstr ""
+
+#: src/Admin/AdminController.php:522
+msgid ""
+"These read-only values come directly from WordPress and stay current "
+"automatically."
+msgstr ""
+
+#: src/Admin/AdminController.php:523 src/Admin/ValueEditor.php:78
+msgid "Current value"
+msgstr ""
+
+#: src/Admin/AdminController.php:536 src/Admin/UsageAdmin.php:63
+#: src/Domain/BuiltinVariables.php:177 blocks/site-variable/index.js:44
+msgid "Built-in"
+msgstr ""
+
+#: src/Admin/AdminController.php:538
+msgid ""
+"Optional per-reference formats: <code>[glvr "
+"key=\"glovario_builtin_current_date\" format=\"full\"]</code> or "
+"<code>{{glvr:glovario_builtin_current_date|format=full}}</code>. The block "
+"provides a Date format selector."
+msgstr ""
+
+#: src/Admin/AdminController.php:540 src/Admin/UsageAdmin.php:35
+msgid "Find usages"
+msgstr ""
+
+#: src/Admin/AdminController.php:557
+msgid "Delete Site Variable"
+msgstr ""
+
+#. translators: %d: number of detected usage locations.
+#: src/Admin/AdminController.php:563
+#, php-format
+msgid "This variable is currently used in %d detected location."
+msgid_plural "This variable is currently used in %d detected locations."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of detected usage locations.
+#: src/Admin/AdminController.php:563
+msgid ""
+"Choose what should happen to the detected references before the variable is "
+"removed."
+msgstr ""
+
+#: src/Admin/AdminController.php:567
+msgid "No usages were detected in scanned content."
+msgstr ""
+
+#: src/Admin/AdminController.php:568
+msgid ""
+"Usage detection is not exhaustive: references in PHP, themes, plugins, or "
+"unsupported builder storage may not be detectable."
+msgstr ""
+
+#: src/Admin/AdminController.php:584
+msgid "View usages"
+msgstr ""
+
+#: src/Admin/AdminController.php:587
+msgid "Choose how to handle detected references"
+msgstr ""
+
+#: src/Admin/AdminController.php:591
+msgid "Leave the references in place"
+msgstr ""
+
+#: src/Admin/AdminController.php:592
+msgid ""
+"The stored shortcode, token, or block remains, but it will no longer resolve "
+"after deletion."
+msgstr ""
+
+#: src/Admin/AdminController.php:595
+msgid "Replace references with the current value"
+msgstr ""
+
+#: src/Admin/AdminController.php:596
+msgid ""
+"Detected references become a static snapshot of the current variable value."
+msgstr ""
+
+#: src/Admin/AdminController.php:599
+msgid "Replace references with an empty string"
+msgstr ""
+
+#: src/Admin/AdminController.php:600
+msgid "Detected references are removed without inserting replacement text."
+msgstr ""
+
+#. translators: %s: detected usage location title.
+#: src/Admin/AdminController.php:610
+#, php-format
+msgid "Real example from %s"
+msgstr ""
+
+#. translators: %s: detected usage location title.
+#: src/Admin/AdminController.php:610
+msgid "Before:"
+msgstr ""
+
+#. translators: %s: detected usage location title.
+#: src/Admin/AdminController.php:610
+msgid "After:"
+msgstr ""
+
+#: src/Admin/AdminController.php:617
+msgid "Delete variable"
+msgstr ""
+
+#: src/Admin/AdminController.php:617 src/Admin/AdminController.php:779
+#: src/Admin/AdminController.php:894 src/Admin/CategoryAdmin.php:61
+#: src/Admin/ContentConversionAdmin.php:160 src/Admin/RuleAdmin.php:287
+#: src/Admin/ValueEditor.php:140 src/Editor/SelectionVariables.php:569
+msgid "Cancel"
+msgstr ""
+
+#: src/Admin/AdminController.php:665 src/Admin/AdminController.php:993
+#: src/Admin/AdminController.php:1009
+msgid "The variable could not be deleted."
+msgstr ""
+
+#: src/Admin/AdminController.php:667
+msgid "Unused variable deleted."
+msgstr ""
+
+#: src/Admin/AdminController.php:734
+msgid "Edit Site Variable"
+msgstr ""
+
+#: src/Admin/AdminController.php:734
+msgid "Add New Site Variable"
+msgstr ""
+
+#: src/Admin/AdminController.php:743
+msgid "Keys identify references and cannot be changed during a normal edit."
+msgstr ""
+
+#: src/Admin/AdminController.php:756
+msgid "Review and migrate this key"
+msgstr ""
+
+#: src/Admin/AdminController.php:758 src/Editor/SelectionVariables.php:563
+msgid "Leave empty to generate one from the label."
+msgstr ""
+
+#: src/Admin/AdminController.php:758
+msgid ""
+"Lowercase letters, numbers, hyphens, and underscores only. Keys must be "
+"unique."
+msgstr ""
+
+#: src/Admin/AdminController.php:769
+msgid "Manage categories"
+msgstr ""
+
+#: src/Admin/AdminController.php:772
+msgid ""
+"Text and Multiline values can reference another variable with <code>[glvr "
+"key=\"another_key\"]</code>. Nested shortcode references resolve "
+"recursively. Use <code>{{glvr:variable_key}}</code> in supported post, "
+"excerpt, and text-widget content."
+msgstr ""
+
+#: src/Admin/AdminController.php:773
+msgid ""
+"Shows the image with its alternative text. Use <code>[glvr "
+"key=\"variable_key\" size=\"medium\"]</code> for a smaller size; titles and "
+"menus show the alternative text."
+msgstr ""
+
+#: src/Admin/AdminController.php:775
+msgid "Optional internal note for administrators."
+msgstr ""
+
+#: src/Admin/AdminController.php:823
+msgid ""
+"Enter a label and a valid key using lowercase letters, numbers, hyphens, or "
+"underscores."
+msgstr ""
+
+#: src/Admin/AdminController.php:849
+msgid "Variable updated."
+msgstr ""
+
+#: src/Admin/AdminController.php:849
+msgid "Variable created."
+msgstr ""
+
+#: src/Admin/AdminController.php:864
+msgid "Review Key Migration"
+msgstr ""
+
+#: src/Admin/AdminController.php:865
+msgid "Changing a key is a sensitive operation."
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/AdminController.php:865
+msgid ""
+"Glovario will migrate every detected reference with the same engine used by "
+"safe deletion. Review the affected locations before continuing."
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/AdminController.php:865
+msgid ""
+"References in PHP, themes, plugins, or unsupported builder storage cannot be "
+"detected and must be updated manually."
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/AdminController.php:866
+msgid "Current key"
+msgstr ""
+
+#. translators: %d: number of detected usage locations.
+#: src/Admin/AdminController.php:868
+#, php-format
+msgid "%d detected location will be reviewed for migration."
+msgid_plural "%d detected locations will be reviewed for migration."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/AdminController.php:870 src/Admin/UsageAdmin.php:72
+msgid "Location"
+msgstr ""
+
+#: src/Admin/AdminController.php:870 src/Admin/UsageAdmin.php:72
+msgid "Context or status"
+msgstr ""
+
+#: src/Admin/AdminController.php:870 src/Admin/UsageAdmin.php:72
+msgid "Detected as"
+msgstr ""
+
+#: src/Admin/AdminController.php:879
+msgid "New key"
+msgstr ""
+
+#: src/Admin/AdminController.php:880
+msgid ""
+"I reviewed the detected locations and understand that unsupported references "
+"require manual changes."
+msgstr ""
+
+#: src/Admin/AdminController.php:881
+msgid "Migrate key and references"
+msgstr ""
+
+#: src/Admin/AdminController.php:908
+msgid "The variable key changed after the review. Start the migration again."
+msgstr ""
+
+#: src/Admin/AdminController.php:912
+msgid ""
+"Enter a different, unique key using lowercase letters, numbers, hyphens, or "
+"underscores, and confirm the reviewed migration."
+msgstr ""
+
+#: src/Admin/AdminController.php:924
+msgid ""
+"Detected references changed after the review. Review the updated locations "
+"before migrating."
+msgstr ""
+
+#: src/Admin/AdminController.php:952
+msgid "Variable key and detected references migrated."
+msgstr ""
+
+#: src/Admin/AdminController.php:979
+msgid "Choose how to handle detected references."
+msgstr ""
+
+#: src/Admin/AdminController.php:1006 src/Admin/AdminController.php:1011
+msgid "Variable deleted."
+msgstr ""
+
+#: src/Admin/AdminController.php:1025
+msgid "Select a valid variable category."
+msgstr ""
+
+#: src/Admin/AdminController.php:1031
+msgid "Variable category updated."
+msgstr ""
+
+#: src/Admin/AdminController.php:1039
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:25 src/Admin/CategoryAdmin.php:41
+msgid "Variable Categories"
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:26 src/Admin/OverviewAdmin.php:51
+msgid "Categories"
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:42
+msgid ""
+"Use optional categories to organize variables. Deleting a category leaves "
+"every variable intact and moves it to Uncategorized."
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:45
+msgid "Edit category"
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:45 src/Admin/CategoryAdmin.php:59
+msgid "Add category"
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:51 src/Admin/CategoryAdmin.php:68
+msgid "Name"
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:55
+msgid "Stable identifier"
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:55
+msgid "The identifier remains stable when the category is renamed."
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:59
+msgid "Update category"
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:67
+msgid "Existing categories"
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:68
+msgid "Identifier"
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:73
+msgid "No categories yet."
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:87
+msgid "Delete this category? Its variables are kept and become uncategorized."
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:106
+msgid "Category updated."
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:106
+msgid "Category created."
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:114
+msgid "The category could not be deleted."
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:116
+msgid "Category deleted. Its variables are now uncategorized."
+msgstr ""
+
+#: src/Admin/CategoryAdmin.php:124
+msgid "You do not have permission to manage variable categories."
+msgstr ""
+
+#. translators: %s: variable label.
+#: src/Admin/CategorySelector.php:16
+#, php-format
+msgid "Category for %s"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:28
+#: src/Admin/ContentConversionAdmin.php:54
+msgid "Find Matching Content"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:28
+msgid "Content Conversion"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/ContentConversionAdmin.php:55
+msgid ""
+"Find exact copies of a variable’s current value in standard WordPress "
+"content, review every supported match, and selectively convert it to the "
+"canonical Glovario token."
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:60
+msgid ""
+"This variable has an empty value, so there is no exact text to discover."
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:86
+msgid "Conversion not started"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:88
+msgid ""
+"The variable value changed after the preview. Review the new matches before "
+"applying."
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:96
+msgid "Confirm the reviewed conversion before applying it."
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:100
+msgid "Select at least one content item to convert."
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:118
+msgid "Find exact matches"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:127
+msgid "Exact value:"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:127
+msgid "Replacement token:"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:129
+#: src/Editor/SelectionVariables.php:609
+msgid ""
+"The candidate limit was reached. Convert reviewed results, then scan again "
+"for additional content."
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:132
+msgid ""
+"No exact matches were found in supported or inspectable public post content."
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:136
+msgid "Select All"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:136
+msgid "Deselect All"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:136
+msgid "items selected,"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:136
+msgid "supported occurrences"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:137
+msgid "Select"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:137
+msgid "Content item"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:137
+msgid "Matches"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:137
+msgid "Context preview"
+msgstr ""
+
+#. translators: %s: content title.
+#: src/Admin/ContentConversionAdmin.php:140
+#, php-format
+msgid "Select %s"
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:152
+msgid "No edit permission"
+msgstr ""
+
+#. translators: %d: supported exact occurrence count.
+#: src/Admin/ContentConversionAdmin.php:152
+#, php-format
+msgid "%d supported"
+msgid_plural "%d supported"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: unsupported occurrence count.
+#: src/Admin/ContentConversionAdmin.php:156
+#, php-format
+msgid "%d unsupported (left untouched)"
+msgid_plural "%d unsupported (left untouched)"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/ContentConversionAdmin.php:159
+msgid ""
+"I reviewed the selected items and understand that every supported exact "
+"occurrence in them will be replaced. WordPress revisions will be created "
+"where enabled."
+msgstr ""
+
+#: src/Admin/ContentConversionAdmin.php:160
+msgid "Convert Selected Content"
+msgstr ""
+
+#. translators: 1: successful items, 2: replacements, 3: failed items.
+#: src/Admin/ContentConversionAdmin.php:172
+#, php-format
+msgid "%1$d content items updated with %2$d replacements; %3$d failed."
+msgstr ""
+
+#. translators: %d: replacements made.
+#: src/Admin/ContentConversionAdmin.php:174
+#, php-format
+msgid "%d replacement"
+msgid_plural "%d replacements"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/ContentConversionAdmin.php:192
+msgid "You do not have permission to convert site content."
+msgstr ""
+
+#: src/Admin/ImageField.php:32
+msgid "Remove image"
+msgstr ""
+
+#: src/Admin/ImageField.php:45
+msgid "Edit in the Media Library"
+msgstr ""
+
+#. translators: 1: multilingual plugin name, 2: locale code.
+#: src/Admin/LocaleAdmin.php:96
+#, php-format
+msgid ""
+"%1$s also uses %2$s. Choose it as the second language under Locale Settings "
+"so variables can have a value in it."
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:105
+msgid "Glovario supports only two languages."
+msgstr ""
+
+#. translators: 1: multilingual plugin name, 2: default locale code.
+#: src/Admin/LocaleAdmin.php:110
+#, php-format
+msgid ""
+"%1$s is active on this site. Variables can have a value in the default "
+"language (%2$s) and in one second language, which you can choose under "
+"Locale Settings. Visitors in any other language see the default value."
+msgstr ""
+
+#. translators: 1: multilingual plugin name, 2: default locale code, 3: second locale code.
+#: src/Admin/LocaleAdmin.php:113
+#, php-format
+msgid ""
+"%1$s is active on this site. Variables can have a value in the default "
+"language (%2$s) and in the second language (%3$s) only. Visitors in any "
+"other language see the default value."
+msgstr ""
+
+#. translators: 1: multilingual plugin name, 2: comma-separated locale codes.
+#: src/Admin/LocaleAdmin.php:121
+#, php-format
+msgid "Languages of %1$s that show the default value: %2$s."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:160
+msgid "Relevant to this site"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:161
+msgid "All WordPress locales"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:162
+msgid "No matching locales."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:163
+msgid "Remove"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:164
+msgid "Select at least one locale."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:165
+msgid "Use custom locale code"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:166
+msgid "Custom locale"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:167
+msgid ""
+"Custom locales only match when WordPress or a multilingual integration "
+"returns the exact same code."
+msgstr ""
+
+#. translators: %d: maximum number of selectable locales.
+#: src/Admin/LocaleAdmin.php:169
+#, php-format
+msgid "You can select up to %d locales."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:177 src/Admin/LocaleAdmin.php:178
+#: src/Admin/LocaleAdmin.php:196
+msgid "Locale Settings"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:198
+msgid ""
+"Choose how Glovario determines the language used by language-specific "
+"values. Standalone mode also switches available WordPress, theme, and plugin "
+"translation files, but it never rewrites authored posts, menus, or URLs."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:200
+msgid "Current detection"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:201
+msgid "Source:"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:201
+msgid "Detected locale:"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:204
+#, php-format
+msgid ""
+"%s is active. Automatic mode defers to its current frontend language and "
+"does not display the standalone Glovario selector."
+msgstr ""
+
+#. translators: 1: comma-separated provider names, 2: selected provider name. Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:211
+#, php-format
+msgid ""
+"Multiple multilingual providers are active: %1$s. Glovario currently follows "
+"%2$s according to adapter precedence. Running more than one provider can "
+"create conflicting language routes, cookies, and content filters; keep only "
+"the provider that owns this site's translations active."
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:216
+msgid ""
+"A multilingual integration is active, so the standalone selector is "
+"suspended and Glovario safely follows that provider. Select Automatic mode "
+"to make this behavior explicit."
+msgstr ""
+
+#. translators: %s: comma-separated WordPress locale codes without an installed language pack.
+#: src/Admin/LocaleAdmin.php:222
+#, php-format
+msgid ""
+"WordPress language packs are not installed for: %s. The request locale and "
+"Site Variables will still switch, but WordPress, theme, or plugin interface "
+"text may remain in its fallback language until those packs are installed."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:227
+msgid ""
+"This site runs on OpenLiteSpeed, which applies the cache rule for the "
+"language cookie only after the web server restarts. After switching to "
+"Standalone mode, restart OpenLiteSpeed (for example from your hosting "
+"control panel); until then, visitors who chose another language may get "
+"cached pages in the default language."
+msgstr ""
+
+#. translators: %1$s: name of the caching proxy or CDN, such as Cloudflare or Varnish.
+#: src/Admin/LocaleAdmin.php:234
+#, php-format
+msgid ""
+"This site is served through %1$s. Visitors choose their language with the "
+"glovario_locale cookie on the same address, so %1$s must not give them a "
+"cached page in the other language. Its standard setup does not cache "
+"visitors who have cookies; if it caches every page (for example with a "
+"Cloudflare “Cache Everything” rule), add a rule that skips the cache when "
+"the glovario_locale cookie is present. The plugin’s FAQ, “Does the "
+"standalone language switcher work with page caching?”, has ready-made rules."
+msgstr ""
+
+#. translators: 1: provider locale, 2: normalized WordPress locale.
+#: src/Admin/LocaleAdmin.php:242
+#, php-format
+msgid ""
+"The provider locale %1$s resolves to %2$s, which is not one of the languages "
+"configured below. Language-specific values for it are not shown until you "
+"select it here."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:251
+msgid "Locale resolution mode"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:252
+msgid "Automatic / multilingual integration — Recommended"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:252
+msgid ""
+"Use a recognized multilingual plugin when present; otherwise use the locale "
+"WordPress determined for the request."
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:253 src/Admin/LocaleAdmin.php:326
+#: src/Locale/LocaleManager.php:221 src/Locale/LocaleManager.php:235
+#: src/Locale/LocaleManager.php:389
+msgid "WordPress request locale"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:253
+msgid ""
+"Ignore provider-specific adapters and use only WordPress locale detection."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:254
+msgid "Standalone language selector"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:254
+msgid ""
+"When no multilingual provider is active, switch the WordPress request "
+"locale, installed translation files, formatting, and Site Variables "
+"together. Authored page content is not translated automatically."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:268
+msgid "Default language"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:271
+msgid "The language of your variable values as you enter them."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:278
+msgid "Second language (optional)"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:280
+msgid ""
+"Variables can have a different value in this language. Used by language-"
+"specific values, previews, and, in Standalone mode, the public language "
+"switcher."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:286
+msgid "Site-wide switcher"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:289
+msgid "Show a compact flag switcher on every public page"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:291
+msgid ""
+"Off by default. In Standalone mode, the current-language flag appears in the "
+"top-right corner (bottom-right on phones, away from the menu button of the "
+"theme) and opens the available languages. It remains hidden when another "
+"multilingual provider is active."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:293
+msgid "Save locale settings"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:298
+msgid "Manual placement"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:299
+msgid ""
+"Instead of, or in addition to, the site-wide flag, insert the Glovario "
+"Language Switcher block or place this shortcode where an inline language "
+"list should appear:"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:300
+msgid "Copy"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:301
+msgid ""
+"The selection is stored in a first-party, HTTP-only cookie. Full-page caches "
+"must vary by this cookie or bypass caching on pages whose Glovario values "
+"differ by locale."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:321
+msgid "Resolution mode"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:322
+msgid "Detected providers"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:322 src/Admin/LocaleAdmin.php:331
+msgid "None"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:323
+msgid "Selected provider"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:324
+msgid "Provider-reported locale"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:324
+msgid "Not available"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:325
+msgid "Resolved Glovario locale"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:327
+msgid "WordPress site locale"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:328
+msgid "Configured languages"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:330
+msgid "Provider destination languages"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:330
+msgid "Not reported"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:331
+msgid "Missing WordPress language packs"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:335
+msgid "Locale diagnostics"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:336
+msgid ""
+"Use these request-specific values when checking provider mappings, rule "
+"locales, language packs, or an unexpected frontend result."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:368
+msgid "Locale settings saved."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:388
+msgid "Language preview"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:399
+msgid "Preview this variable as"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:402
+msgid "Previewing does not change the public site or save a visitor language."
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:406
+msgid "Update preview"
+msgstr ""
+
+#. translators: %s: locale code currently used for Site Variable previewing. Glovario is the product name; do not translate it.
+#: src/Admin/LocaleAdmin.php:423
+#, php-format
+msgid "Glovario locale: %s"
+msgstr ""
+
+#: src/Admin/LocaleAdmin.php:450
+msgid "Clear locale preview"
+msgstr ""
+
+#: src/Admin/LocalePicker.php:52
+msgid "Search by language, country, or locale code…"
+msgstr ""
+
+#: src/Admin/LocalePicker.php:54
+msgid "Show locale choices"
+msgstr ""
+
+#: src/Admin/OverviewAdmin.php:29 src/Admin/OverviewAdmin.php:67
+msgid "Site Variables Overview"
+msgstr ""
+
+#: src/Admin/OverviewAdmin.php:29
+msgid "Overview"
+msgstr ""
+
+#: src/Admin/OverviewAdmin.php:43
+msgid "You do not have permission to view the Site Variables overview."
+msgstr ""
+
+#: src/Admin/OverviewAdmin.php:47
+msgid "User variables"
+msgstr ""
+
+#: src/Admin/OverviewAdmin.php:69
+msgid ""
+"A lightweight summary of reusable content managed by this site. Usage scans "
+"run only when you explicitly open the Usage Inspector."
+msgstr ""
+
+#: src/Admin/OverviewAdmin.php:77
+msgid "View All Variables"
+msgstr ""
+
+#: src/Admin/OverviewAdmin.php:78
+msgid "Manage Categories"
+msgstr ""
+
+#: src/Admin/OverviewAdmin.php:79 src/Admin/TransferAdmin.php:25
+#: src/Admin/TransferAdmin.php:32
+msgid "Import / Export"
+msgstr ""
+
+#: src/Admin/OverviewAdmin.php:83
+msgid "Recently updated"
+msgstr ""
+
+#: src/Admin/OverviewAdmin.php:86
+msgid "No user variables have been created yet."
+msgstr ""
+
+#: src/Admin/ProNotice.php:29
+msgid "Share your feedback"
+msgstr ""
+
+#: src/Admin/ProNotice.php:43
+msgid "Want more?"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/ProNotice.php:44
+msgid "Tell us what you would like next and help shape a future Glovario Pro."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:43
+msgid "Save the variable before adding conditional values."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:53
+msgid "Alternative values"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:54
+msgid ""
+"Rules are shown in evaluation order. The first matching enabled rule wins; "
+"higher numeric priority wins."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:56 src/Admin/RuleAdmin.php:286
+msgid "Add rule"
+msgstr ""
+
+#. translators: %d: number of conditional rules.
+#: src/Admin/RuleAdmin.php:63
+#, php-format
+msgid "%d rule"
+msgid_plural "%d rules"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/RuleAdmin.php:75
+msgid "No conditional rules yet"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:76
+msgid ""
+"Add a rule to show a different value in another language or during a "
+"scheduled period."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:80
+msgid "JavaScript is required to edit conditional rules in the compact editor."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:96
+msgid "Value:"
+msgstr ""
+
+#. translators: %d: rule priority.
+#: src/Admin/RuleAdmin.php:102
+#, php-format
+msgid "Priority %d"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:115
+msgid ""
+"Delete this rule? The variable shows its usual value again, or another "
+"matching rule."
+msgstr ""
+
+#. translators: %s: rule start date and time.
+#: src/Admin/RuleAdmin.php:152 src/Admin/ValueEditor.php:155
+#, php-format
+msgid "From %s"
+msgstr ""
+
+#. translators: %s: rule end date and time.
+#: src/Admin/RuleAdmin.php:157 src/Admin/ValueEditor.php:159
+#, php-format
+msgid "Until %s"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:160
+msgid "Logged-in visitors"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:161
+msgid "Logged-out visitors"
+msgstr ""
+
+#. translators: %s: comma-separated user role names.
+#: src/Admin/RuleAdmin.php:177
+#, php-format
+msgid "Roles: %s"
+msgstr ""
+
+#. translators: %s: comma-separated post type names.
+#: src/Admin/RuleAdmin.php:189
+#, php-format
+msgid "Content: %s"
+msgstr ""
+
+#. translators: %s: comma-separated post IDs.
+#: src/Admin/RuleAdmin.php:194
+#, php-format
+msgid "IDs: %s"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:207
+msgid "Uses conditions that are not applied"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:210
+msgid "All visitors, content, dates, and locales"
+msgstr ""
+
+#. translators: %s: rule name.
+#: src/Admin/RuleAdmin.php:226
+#, php-format
+msgid "Edit rule: %s"
+msgstr ""
+
+#. translators: %s: rule name.
+#: src/Admin/RuleAdmin.php:226
+msgid "Add conditional rule"
+msgstr ""
+
+#. translators: %s: rule name.
+#: src/Admin/RuleAdmin.php:227
+msgid "Close rule editor"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:270
+msgid "Higher numbers win."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:271
+msgid "Date and time (site timezone)"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:286
+msgid "Update rule"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:311 src/Locale/LocaleSwitcher.php:123
+msgid "Language"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:313
+msgid "Every language"
+msgstr ""
+
+#. translators: %s: comma-separated locale codes stored on the rule.
+#: src/Admin/RuleAdmin.php:320
+#, php-format
+msgid "Keep the current languages (%s)"
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:323
+msgid "Languages are configured under Locale Settings."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:340 src/Admin/RuleAdmin.php:406
+msgid "Rule not found."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:391
+msgid "Rule updated."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:391
+msgid "Rule created."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:413
+msgid "Rule deleted."
+msgstr ""
+
+#: src/Admin/RuleAdmin.php:427 src/Editor/SelectionVariables.php:422
+msgid "Enter valid condition dates."
+msgstr ""
+
+#: src/Admin/TitleEditorIntegration.php:40
+#: src/Admin/TitleEditorIntegration.php:72
+msgid "Site Variable in title"
+msgstr ""
+
+#: src/Admin/TitleEditorIntegration.php:43
+#: src/Admin/TitleEditorIntegration.php:90
+msgid "Insert into title"
+msgstr ""
+
+#: src/Admin/TitleEditorIntegration.php:44
+#: src/Admin/TitleEditorIntegration.php:91
+msgid ""
+"The editor keeps the shortcode visible. The current variable value appears "
+"on the frontend."
+msgstr ""
+
+#: src/Admin/TitleEditorIntegration.php:48
+#: src/Admin/TitleEditorIntegration.php:93
+msgid "Make variable from title"
+msgstr ""
+
+#: src/Admin/TitleEditorIntegration.php:49
+#: src/Admin/TitleEditorIntegration.php:94
+msgid ""
+"Uses the part of the title you selected, or the whole title when nothing is "
+"selected, and replaces it with the new variable."
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:33
+msgid "Export"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:34
+msgid ""
+"Download variables and conditional rules. Database IDs are not exported."
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:37
+msgid "File format"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:42
+msgid "Download export"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:44
+msgid "Import"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:45
+msgid ""
+"Imports are fully validated before any variables or rule records are written."
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:48
+msgid "Export file"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:49
+msgid "Existing variables"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:49
+msgid "Skip existing"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:49
+msgid "Overwrite existing"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:50
+msgid "Preview only (do not write changes)"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:51
+msgid "Validate import"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:83
+msgid "Upload a supported export file no larger than 5 MB."
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:88
+msgid "Upload a supported export file."
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:92
+msgid "The uploaded file could not be read."
+msgstr ""
+
+#. translators: 1: import mode, 2: created count, 3: updated count, 4: skipped count.
+#: src/Admin/TransferAdmin.php:101
+#, php-format
+msgid "Import %1$s: %2$d create, %3$d update, %4$d skip."
+msgstr ""
+
+#. translators: 1: import mode, 2: created count, 3: updated count, 4: skipped count.
+#: src/Admin/TransferAdmin.php:101
+msgid "preview"
+msgstr ""
+
+#. translators: 1: import mode, 2: created count, 3: updated count, 4: skipped count.
+#: src/Admin/TransferAdmin.php:101
+msgid "complete"
+msgstr ""
+
+#. translators: %s: comma-separated variable keys.
+#: src/Admin/TransferAdmin.php:104
+#, php-format
+msgid ""
+"Choose the image again for: %s (the picture is not in this site's Media "
+"Library)."
+msgstr ""
+
+#. translators: %d: number of alternative values (rules) in an import preview.
+#: src/Admin/TransferAdmin.php:109
+#, php-format
+msgid "%d alternative value would be imported."
+msgid_plural "%d alternative values would be imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of imported alternative values (rules).
+#: src/Admin/TransferAdmin.php:112
+#, php-format
+msgid "%d alternative value was imported."
+msgid_plural "%d alternative values were imported."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/TransferAdmin.php:127
+msgid "JSON"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:31
+msgid "Variable Usage"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:31 src/Admin/UsageAdmin.php:46
+msgid "Usage Inspector"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:40
+msgid "You do not have permission to inspect variable usages."
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Admin/UsageAdmin.php:46
+msgid ""
+"The inspector detects Glovario references in standard content, titles, "
+"excerpts, menu labels, text widgets, variable values, and stored conditional-"
+"rule values. PHP calls and content stored by third-party builders may not be "
+"detectable."
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:50 src/Admin/UsageAdmin.php:68
+msgid "All variables"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:51
+msgid "Detected usages"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:55
+msgid "No variables have been created yet."
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:63
+msgid "View details"
+msgstr ""
+
+#. translators: %s: variable key.
+#: src/Admin/UsageAdmin.php:69
+#, php-format
+msgid "Detected usages of %s"
+msgstr ""
+
+#. translators: %d: number of detected usage locations.
+#: src/Admin/UsageAdmin.php:71
+#, php-format
+msgid "%d usage location detected."
+msgid_plural "%d usage locations detected."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Admin/UsageAdmin.php:72
+msgid "Location type"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:76
+msgid "No usages detected in scanned content."
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:89
+msgid "Previous page"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:93
+msgid "Next page"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:101
+msgid "Block"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:103 src/Editor/SelectionVariables.php:586
+msgid "Token"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:104
+msgid "Nested variable reference"
+msgstr ""
+
+#: src/Admin/UsageAdmin.php:111 blocks/site-variable/index.js:194
+#: blocks/site-variable/index.js:210
+msgid "Site Variable"
+msgstr ""
+
+#: src/Admin/ValueEditor.php:66
+msgid ""
+"Update the values your site administrator has made editable for you. Changes "
+"appear everywhere the variable is used."
+msgstr ""
+
+#: src/Admin/ValueEditor.php:69
+msgid "Search"
+msgstr ""
+
+#: src/Admin/ValueEditor.php:72
+msgid "There are no variables you can edit."
+msgstr ""
+
+#: src/Admin/ValueEditor.php:94
+msgid "Edit value"
+msgstr ""
+
+#. translators: %s: variable label.
+#: src/Admin/ValueEditor.php:108
+#, php-format
+msgid "Edit value: %s"
+msgstr ""
+
+#: src/Admin/ValueEditor.php:139
+msgid "Save values"
+msgstr ""
+
+#. translators: %s: comma-separated locale codes.
+#: src/Admin/ValueEditor.php:151
+#, php-format
+msgid "Languages: %s"
+msgstr ""
+
+#: src/Admin/ValueEditor.php:186
+msgid "Values saved."
+msgstr ""
+
+#: src/Blocks/SiteVariableBlock.php:34
+msgid "No Site Variable selected."
+msgstr ""
+
+#: src/Database/Transaction.php:14
+msgid "The database transaction could not be started. No changes were applied."
+msgstr ""
+
+#: src/Database/Transaction.php:38
+msgid ""
+"The database transaction could not be completed. No changes were applied."
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:24
+msgid "Full"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:25
+msgid "Long"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:26 blocks/site-variable/index.js:243
+msgid "Medium"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:27
+msgid "Short"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:28
+msgid "WordPress site format"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:92
+msgid "Site Name"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:94
+msgid "The title configured in WordPress General Settings."
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:100
+msgid "Site URL"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:102
+msgid "The public home URL for this WordPress site."
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:108
+msgid "Administration Email"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:110
+msgid "The administration email configured in WordPress."
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:116
+msgid "Current Year"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:118
+msgid "The current year in the site timezone."
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:125
+msgid "Current Date"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:127
+msgid ""
+"The current date in the request locale and site timezone. References default "
+"to Long and can select another supported format."
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:133
+msgid "Site Tagline"
+msgstr ""
+
+#: src/Domain/BuiltinVariables.php:135
+msgid "The tagline configured in WordPress General Settings."
+msgstr ""
+
+#. translators: Long date format for PHP's date(): https://www.php.net/manual/datetime.format.php. Used only when the server lacks the Intl extension. Keep your language's usual order, for example "j F Y".
+#: src/Domain/BuiltinVariables.php:238
+msgctxt "long date format"
+msgid "F j, Y"
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:10
+msgid "Text"
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:11
+msgid "Multiline text"
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:12
+msgid "URL"
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:13
+msgid "Email"
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:14
+msgid "Number"
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:15
+msgid "Image"
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:58
+msgid "Select a supported variable type."
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:61
+msgid "Enter a valid HTTP or HTTPS URL."
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:64
+msgid "Enter a valid email address."
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:67
+msgid "Enter a valid number."
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:70
+msgid "Choose an image from the Media Library."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:220
+msgid "Enter a label and select some text."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:229
+msgid ""
+"Use only lowercase letters, numbers, hyphens, or underscores in the key."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:243
+msgid "Choose a second language under Locale Settings first."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:252
+msgid "Choose an existing category."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:330
+msgid "Scheduled value"
+msgstr ""
+
+#. translators: %s: locale code.
+#: src/Editor/SelectionVariables.php:393
+#, php-format
+msgid "Language: %s"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:418
+msgid "A scheduled value needs a value and at least one date."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:426
+msgid "The end of the scheduled period must come after its start."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:558
+msgid "Make variable"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:559
+msgid "Make a Site Variable"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:560
+msgid ""
+"The selected text becomes a reusable variable and is replaced here with a "
+"reference to it (shortcode or token). Edit the variable once to update it "
+"everywhere."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:562
+msgid "Key (optional)"
+msgstr ""
+
+#. translators: %s: locale code.
+#: src/Editor/SelectionVariables.php:567
+#, php-format
+msgid "Value in %s (optional)"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:568
+msgid "Create and replace"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:570
+msgid "Creating…"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:571
+msgid "Select the text you want to turn into a variable first."
+msgstr ""
+
+#. translators: %s: variable shortcode.
+#: src/Editor/SelectionVariables.php:573
+#, php-format
+msgid "Variable created and inserted as %s."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:574
+msgid "Find this text elsewhere on the site"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:575
+msgid "The variable could not be created."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:576
+msgid ""
+"The server returned an unexpected response. Reload the page and try again."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:577
+msgid "Insert variable"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:578
+msgid "Insert a Site Variable"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:581
+msgid "No variables found."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:583
+msgid "No category"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:584
+msgid "Insert as"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:587
+msgid ""
+"Tokens are shorter and work in post content; shortcodes also work in widgets "
+"and page builders."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:588
+msgid "Show a different value for a period (optional)"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:589
+msgid "Value during the period"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:592
+msgid ""
+"Dates use the site time zone. Outside the period, the value above is shown."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:593
+msgid "Looking for the same text in other content…"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:594
+msgid ""
+"The same text appears in other content. Choose which places to replace "
+"(occurrences in brackets):"
+msgstr ""
+
+#. translators: %s: number of selected places.
+#: src/Editor/SelectionVariables.php:596
+#, php-format
+msgid "Replace selected (%s)"
+msgstr ""
+
+#. translators: %s: number of listed places.
+#: src/Editor/SelectionVariables.php:598
+#, php-format
+msgid "Only the first %s places are listed; the others are not replaced."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:599
+msgid "Replace everywhere now"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:600
+msgid ""
+"Replace the text with the variable in these content items? Each change is "
+"saved as a new revision where the post type keeps revisions."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:601
+msgid "Replacing…"
+msgstr ""
+
+#. translators: 1: number of replacements, 2: number of content items.
+#: src/Editor/SelectionVariables.php:603
+#, php-format
+msgid "Done. Replacements: %1$s. Content items updated: %2$s."
+msgstr ""
+
+#. translators: %s: number of content items.
+#: src/Editor/SelectionVariables.php:605
+#, php-format
+msgid "Content items that could not be changed: %s."
+msgstr ""
+
+#. translators: %s: number of content items.
+#: src/Editor/SelectionVariables.php:607
+#, php-format
+msgid ""
+"Content items to review manually (page builders, unsupported blocks, or no "
+"permission): %s."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:608
+msgid "Review on the Content Conversion screen"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:610
+msgid "This text does not appear in other content."
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:611
+msgid "Done"
+msgstr ""
+
+#: src/Frontend/SlugFollow.php:325
+msgid "Addresses updated. The old ones redirect to the new ones."
+msgstr ""
+
+#: src/Frontend/SlugFollow.php:327
+msgid "Addresses kept. You will be asked again after the next change."
+msgstr ""
+
+#. translators: %s: number of posts.
+#: src/Frontend/SlugFollow.php:338
+#, php-format
+msgid "The address of %s post was made from an earlier value of this variable."
+msgid_plural ""
+"The addresses of %s posts were made from an earlier value of this variable."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/Frontend/SlugFollow.php:354
+msgid "Update addresses"
+msgstr ""
+
+#: src/Frontend/SlugFollow.php:355
+msgid "Keep current addresses"
+msgstr ""
+
+#: src/Frontend/SlugFollow.php:356
+msgid "Old addresses keep working: they redirect to the new ones."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:14
+msgid "Imported rule conditions are too large, deeply nested, or malformed."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:22
+msgid "Imported rule conditions contain unsupported fields."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:27
+msgid "Imported rule conditions use an unsupported schema version."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:32
+msgid "Imported rule dates are invalid."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:37
+msgid "Imported rule dates must use YYYY-MM-DDTHH:MM."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:42
+msgid "Imported rule authentication conditions are invalid."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:85
+msgid "Imported rule conditions were rejected by an integration."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:90
+#: src/ImportExport/ConditionValidator.php:95
+msgid "Imported rule role or post-type conditions are invalid."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:104
+#: src/ImportExport/ConditionValidator.php:109
+msgid "Imported rule post IDs are invalid."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:118
+#: src/ImportExport/ConditionValidator.php:123
+msgid "Imported rule locales are invalid."
+msgstr ""
+
+#: src/ImportExport/ConditionValidator.php:132
+#: src/ImportExport/ConditionValidator.php:138
+msgid "Imported managed-translation metadata is invalid."
+msgstr ""
+
+#. translators: %s: JSON parser error.
+#: src/ImportExport/JsonTransferService.php:69
+#, php-format
+msgid "Invalid JSON: %s"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/ImportExport/JsonTransferService.php:264
+msgid "The file is not a supported Glovario export."
+msgstr ""
+
+#. translators: %s: reserved variable key.
+#: src/ImportExport/JsonTransferService.php:272
+#, php-format
+msgid "The key %s uses the reserved glovario_builtin_ namespace."
+msgstr ""
+
+#. translators: %d: one-based variable position in import.
+#: src/ImportExport/JsonTransferService.php:276
+#, php-format
+msgid "Variable %d has an invalid or duplicate key."
+msgstr ""
+
+#. translators: %s: variable key.
+#: src/ImportExport/JsonTransferService.php:283
+#: src/ImportExport/JsonTransferService.php:288
+#, php-format
+msgid "Variable %s has invalid fields."
+msgstr ""
+
+#: src/ImportExport/JsonTransferService.php:310
+msgid "Imported rules must be a list."
+msgstr ""
+
+#. translators: %s: variable key.
+#: src/ImportExport/JsonTransferService.php:315
+#, php-format
+msgid "Variable %s contains an invalid rule."
+msgstr ""
+
+#: src/Locale/LocaleManager.php:145
+msgid "Choose a valid locale resolution mode."
+msgstr ""
+
+#: src/Locale/LocaleManager.php:148
+msgid "Choose a valid default language."
+msgstr ""
+
+#: src/Locale/LocaleManager.php:151
+msgid "Choose a valid second language, or leave it empty."
+msgstr ""
+
+#: src/Locale/LocaleManager.php:154
+msgid "The second language must be different from the default language."
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Locale/LocaleSwitcher.php:65
+msgid ""
+"Enable Standalone Glovario selector mode under Locale Settings to display "
+"this switcher."
+msgstr ""
+
+#. translators: %s: current language name.
+#: src/Locale/LocaleSwitcher.php:161
+#, php-format
+msgid "Choose language. Current language: %s."
+msgstr ""
+
+#: src/Locale/LocaleSwitcher.php:165
+msgid "Choose language"
+msgstr ""
+
+#: src/Locale/LocaleSwitcher.php:167
+msgid "Available languages"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Locale/StandaloneLocale.php:53
+msgid "Standalone Glovario selector"
+msgstr ""
+
+#: src/Migration/ContentConversionService.php:28
+#: src/Migration/ContentConversionService.php:118
+#: src/Usage/UsageScanner.php:131
+msgid "(no title)"
+msgstr ""
+
+#: src/Migration/ContentConversionService.php:72
+msgid "The content item no longer exists or its post type is not public."
+msgstr ""
+
+#: src/Migration/ContentConversionService.php:76
+msgid "You do not have permission to edit this content item."
+msgstr ""
+
+#: src/Migration/ContentConversionService.php:80
+msgid "The variable has no exact value that can be converted."
+msgstr ""
+
+#: src/Migration/ContentConversionService.php:86
+msgid "This content item changed after the preview. Review it again."
+msgstr ""
+
+#: src/Migration/ContentConversionService.php:93
+msgid "No supported exact matches remain in this content item."
+msgstr ""
+
+#: src/Migration/ContentConversionService.php:97
+msgid ""
+"This content item contains markup that your account cannot save (such as an "
+"embedded frame or a script), so it was left unchanged. A user who can save "
+"unfiltered HTML can convert it."
+msgstr ""
+
+#: src/Migration/ContentConversionService.php:613
+msgid "(unavailable)"
+msgstr ""
+
+#: src/Repository/CategoryRepository.php:66
+#: src/Repository/CategoryRepository.php:100
+msgid "Enter a valid category name."
+msgstr ""
+
+#: src/Repository/CategoryRepository.php:69
+#: src/Repository/CategoryRepository.php:103
+msgid "A category with this name already exists."
+msgstr ""
+
+#: src/Repository/CategoryRepository.php:84
+msgid "The category could not be created. Its name may already be in use."
+msgstr ""
+
+#: src/Repository/CategoryRepository.php:96
+msgid "Category not found."
+msgstr ""
+
+#: src/Repository/CategoryRepository.php:117
+msgid "The category could not be updated."
+msgstr ""
+
+#: src/Repository/RuleRepository.php:140
+msgid "The rule could not be saved."
+msgstr ""
+
+#: src/Repository/RuleRepository.php:168
+msgid "The existing rules could not be prepared for replacement."
+msgstr ""
+
+#: src/Repository/VariableRepository.php:179
+msgid "The variable could not be updated."
+msgstr ""
+
+#: src/Repository/VariableRepository.php:205
+msgid "The variable category could not be updated."
+msgstr ""
+
+#: src/Usage/ReferenceReplacementService.php:28
+msgid "Select a valid reference replacement option."
+msgstr ""
+
+#: src/Usage/ReferenceReplacementService.php:34
+msgid ""
+"You do not have permission to update every detected content item, so no "
+"deletion was attempted."
+msgstr ""
+
+#: src/Usage/ReferenceReplacementService.php:49
+msgid "Enter a different valid key before migrating references."
+msgstr ""
+
+#: src/Usage/ReferenceReplacementService.php:54
+msgid ""
+"You do not have permission to update every detected content item, so no "
+"migration was attempted."
+msgstr ""
+
+#: src/Usage/ReferenceReplacementService.php:128
+msgid "A detected content item no longer exists."
+msgstr ""
+
+#. translators: %s: title of the content item.
+#: src/Usage/ReferenceReplacementService.php:140
+#, php-format
+msgid ""
+"“%s” contains markup that your account cannot save (such as an embedded "
+"frame or a script). Nothing was changed; a user who can save unfiltered HTML "
+"must make this change."
+msgstr ""
+
+#: src/Usage/ReferenceReplacementService.php:159
+#: src/Usage/ReferenceReplacementService.php:173
+msgid "A detected text widget no longer exists."
+msgstr ""
+
+#: src/Usage/ReferenceReplacementService.php:167
+#: src/Usage/ReferenceReplacementService.php:181
+msgid "A detected text widget could not be updated."
+msgstr ""
+
+#: src/Usage/ReferenceReplacementService.php:186
+msgid "A detected conditional rule no longer exists."
+msgstr ""
+
+#. translators: %s: conditional rule name.
+#: src/Usage/UsageScanner.php:79
+#, php-format
+msgid "Rule: %s"
+msgstr ""
+
+#: src/Usage/UsageScanner.php:111
+msgid "Content"
+msgstr ""
+
+#: src/Usage/UsageScanner.php:112
+msgid "Title or menu label"
+msgstr ""
+
+#: src/Usage/UsageScanner.php:113
+msgid "Excerpt"
+msgstr ""
+
+#. translators: %d: text widget instance number.
+#: src/Usage/UsageScanner.php:161
+#, php-format
+msgid "Text widget #%d"
+msgstr ""
+
+#: src/Usage/UsageScanner.php:168
+msgid "Text widget content"
+msgstr ""
+
+#. translators: %d: block widget instance number.
+#: src/Usage/UsageScanner.php:211
+#, php-format
+msgid "Block widget #%d"
+msgstr ""
+
+#: src/Usage/UsageScanner.php:213
+msgid "Block widget content"
+msgstr ""
+
+#: blocks/locale-switcher/index.js:29
+msgid "Switcher settings"
+msgstr ""
+
+#: blocks/locale-switcher/index.js:32
+msgid "Show locale codes"
+msgstr ""
+
+#: blocks/site-variable/index.js:127
+msgid "Search Site Variables"
+msgstr ""
+
+#: blocks/site-variable/index.js:128
+msgid ""
+"Search by label or key. Category and built-in context are shown in each "
+"result."
+msgstr ""
+
+#: blocks/site-variable/index.js:153
+msgid "Site Variables could not be loaded. Try reopening the editor."
+msgstr ""
+
+#: blocks/site-variable/index.js:163
+msgid "No Site Variables match this search."
+msgstr ""
+
+#: blocks/site-variable/index.js:174
+msgid "Manage Site Variables"
+msgstr ""
+
+#: blocks/site-variable/index.js:180
+msgid "Create a Site Variable"
+msgstr ""
+
+#: blocks/site-variable/index.js:214
+msgid "Date format"
+msgstr ""
+
+#: blocks/site-variable/index.js:215
+msgid ""
+"The locale controls names and ordering; this setting controls the amount of "
+"detail."
+msgstr ""
+
+#: blocks/site-variable/index.js:230
+msgid "Image size"
+msgstr ""
+
+#: blocks/site-variable/index.js:239
+msgid "Thumbnail"
+msgstr ""
+
+#: blocks/site-variable/index.js:247
+msgid "Large"
+msgstr ""
+
+#: blocks/site-variable/index.js:251
+msgid "Full size"
+msgstr ""
+
+#: blocks/site-variable/index.js:273
+msgid ""
+"The selected Site Variable no longer exists. Choose another variable or "
+"remove this block."
+msgstr ""
+
+#: blocks/locale-switcher/block.json
+msgctxt "block title"
+msgid "Glovario Language Switcher"
+msgstr ""
+
+#: blocks/locale-switcher/block.json
+msgctxt "block description"
+msgid ""
+"Switch the WordPress request locale and Site Variables in standalone mode."
+msgstr ""
+
+#: blocks/site-variable/block.json
+msgctxt "block title"
+msgid "Site Variable"
+msgstr ""
+
+#: blocks/site-variable/block.json
+msgctxt "block description"
+msgid "Display the current value of a Glovario variable."
+msgstr ""
