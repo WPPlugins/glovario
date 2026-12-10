@@ -11,6 +11,7 @@ use Glovario\Admin\LocaleAdmin;
 use Glovario\Admin\RuleAdmin;
 use Glovario\Admin\TitleEditorIntegration;
 use Glovario\Admin\TransferAdmin;
+use Glovario\Admin\MigrationAdmin;
 use Glovario\Admin\ValueEditor;
 use Glovario\Admin\UsageAdmin;
 use Glovario\Blocks\SiteVariableBlock;
@@ -41,6 +42,7 @@ use Glovario\Repository\CategoryRepository;
 use Glovario\Repository\RuleRepository;
 use Glovario\Rest\VariablesController;
 use Glovario\Usage\UsageScanner;
+use Glovario\Migration\MigrationAssistant;
 use Glovario\Usage\ReferenceReplacementService;
 
 defined( 'ABSPATH' ) || exit;
@@ -98,9 +100,13 @@ final class Plugin {
 		( new SiteVariableBlock( $this->resolver, $this->renderer ) )->register();
 		( new VariablesController( $this->repository, $this->renderer, $this->builtins ) )->register();
 		( new Capabilities() )->register();
-		$this->selection = new SelectionVariables( $this->repository, $types, $rules, $this->locales, $this->categories );
+		$migration = new MigrationAssistant( $this->repository, $types, $rules, $scanner );
+		$this->selection = new SelectionVariables( $this->repository, $types, $rules, $this->locales, $this->categories, null, $migration );
 		$this->selection->register();
 
+		if ( is_admin() || wp_doing_cron() ) {
+			add_action( MigrationAssistant::EXPIRY_HOOK, array( $migration, 'expire' ) );
+		}
 		if ( is_admin() ) {
 			$value_editor = new ValueEditor( $this->repository, $types, $rules );
 			$value_editor->register();
@@ -111,6 +117,7 @@ final class Plugin {
 			( new UsageAdmin( $this->repository, $types, $scanner, $this->builtins ) )->register();
 			( new TitleEditorIntegration( $this->repository, $this->builtins ) )->register();
 			( new TransferAdmin( new JsonTransferService( $this->repository, $rules, $types ) ) )->register();
+			( new MigrationAdmin( $migration, $this->selection ) )->register();
 			( new RuleAdmin( $this->repository, $types, $rules, $this->locales ) )->register();
 		}
 	}

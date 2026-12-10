@@ -10,6 +10,7 @@ final class TransferAdmin {
 	const MAX_FILE_SIZE = 5 * MB_IN_BYTES;
 
 	private $transfer;
+	private $hook;
 
 	public function __construct( JsonTransferService $transfer ) {
 		$this->transfer = $transfer;
@@ -17,12 +18,20 @@ final class TransferAdmin {
 
 	public function register() {
 		add_action( 'admin_menu', array( $this, 'menu' ), 20 );
+		add_action( 'admin_enqueue_scripts', array( $this, 'assets' ) );
 		add_action( 'admin_post_glovario_export', array( $this, 'export' ) );
 		add_action( 'admin_post_glovario_import', array( $this, 'import' ) );
 	}
 
 	public function menu() {
-		add_submenu_page( 'glovario', __( 'Import / Export', 'glovario' ), __( 'Import / Export', 'glovario' ), 'manage_options', 'glovario-tools', array( $this, 'page' ) );
+		$this->hook = add_submenu_page( 'glovario', __( 'Import / Export', 'glovario' ), __( 'Import / Export', 'glovario' ), 'manage_options', 'glovario-tools', array( $this, 'page' ) );
+	}
+
+	public function assets( $hook ) {
+		if ( $this->hook === $hook ) {
+			$style = 'assets/admin.css';
+			wp_enqueue_style( 'glovario-admin', GLOVARIO_URL . $style, array(), GLOVARIO_VERSION . '-' . filemtime( GLOVARIO_PATH . $style ) );
+		}
 	}
 
 	public function page() {
@@ -30,6 +39,11 @@ final class TransferAdmin {
 		$formats = $this->formats();
 		?>
 		<div class="wrap glovario-wrap"><?php $this->notice(); ?><h1><?php esc_html_e( 'Import / Export', 'glovario' ); ?></h1>
+		<section class="glovario-migration-panel glovario-transfer-migration">
+			<h2><?php esc_html_e( 'Import from another plugin', 'glovario' ); ?></h2>
+			<p><?php esc_html_e( 'Already using another plugin for variables or snippets? Import compatible values into Glovario without an export file. You can also preview and replace their references in posts and pages.', 'glovario' ); ?></p>
+			<a class="button button-secondary" href="<?php echo esc_url( MigrationAdmin::url() ); ?>"><?php esc_html_e( 'Open the Migration Assistant', 'glovario' ); ?></a>
+		</section>
 		<h2><?php esc_html_e( 'Export', 'glovario' ); ?></h2>
 		<p><?php esc_html_e( 'Download variables and conditional rules. Database IDs are not exported.', 'glovario' ); ?></p>
 		<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">

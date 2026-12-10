@@ -86,7 +86,9 @@ final class VariableResolver {
 			}
 
 			$value = apply_filters( 'glovario_resolved_value', $variable['value'], $variable, $context );
-			$value = $this->expand_nested( $value, $context );
+			if ( 'html' !== $variable['type'] ) {
+				$value = $this->expand_nested( $value, $context );
+			}
 			return array(
 				'value'    => $value,
 				'variable' => $variable,

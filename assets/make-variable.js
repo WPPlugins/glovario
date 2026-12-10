@@ -459,13 +459,14 @@
 	/**
 	 * Add a section to the "Make variable" form (for extensions).
 	 *
-	 * @param {Object}   section             Section definition.
-	 * @param {string}   section.id          Unique identifier.
-	 * @param {number}   [section.order]     Position; lower comes first (below 100: after the language fields; otherwise after the Free options).
-	 * @param {Function} section.render      Called with ( container, context ) when the form opens.
-	 * @param {Function} [section.collect]   Called with ( payload, context ) on submit; may add
-	 *                                       request parameters or return an error message.
-	 * @param {Function} [section.onCreated] Called with ( result, context ) after creation.
+	 * @param {Object}   section                     Section definition.
+	 * @param {string}   section.id                  Unique identifier.
+	 * @param {number}   [section.order]             Position; lower comes first (below 100: after the language fields; otherwise after the Free options).
+	 * @param {Function} section.render              Called with ( container, context ) when the form opens.
+	 * @param {Function} [section.collect]           Called with ( payload, context ) on submit; may add
+	 *                                               request parameters or return an error message.
+	 * @param {Function} [section.onCreated]         Called with ( result, context ) after creation.
+	 * @param {boolean}  [section.supportsMigration] Disable options that do not apply to a site-local migration.
 	 */
 	function registerSection( section ) {
 		if (
@@ -549,8 +550,9 @@
 		}
 		options = options || {};
 		afterClose = options.onClose || null;
+		const migration = options.migration;
 		const text = String( options.text || '' ).trim();
-		if ( ! text ) {
+		if ( ! text && ! migration ) {
 			showMessage( i18n.noSelection || '' );
 			return;
 		}
@@ -559,7 +561,7 @@
 			type: 'text',
 			class: 'regular-text',
 			required: 'required',
-			value: text.replace( /\s+/g, ' ' ).slice( 0, 60 ),
+			value: options.label || text.replace( /\s+/g, ' ' ).slice( 0, 60 ),
 		} );
 		const key = create( 'input', {
 			type: 'text',
@@ -567,6 +569,10 @@
 			pattern: '[a-z0-9_\\-]+',
 			autocomplete: 'off',
 		} );
+		if ( migration ) {
+			key.value = options.key;
+			key.readOnly = true;
+		}
 		const type = create( 'select' );
 		( settings.types || [] ).forEach( function ( option ) {
 			type.appendChild(
@@ -576,6 +582,7 @@
 		type.value = /\n/.test( text ) ? 'multiline' : 'text';
 		const value = create( 'textarea', { rows: '3', class: 'large-text' } );
 		value.value = text;
+		value.required = !! migration;
 		// The value in the second language, when the site has one.
 		const secondField = settings.secondLocale
 			? languageField( settings.secondLocale )
@@ -635,7 +642,12 @@
 		const insertAs = options.tokens ? insertAsField() : null;
 
 		const context = { text, options, settings };
-		const sectionNodes = sections.map( function ( section ) {
+		const activeSections = migration
+			? sections.filter(
+					( section ) => section.supportsMigration !== false
+				)
+			: sections;
+		const sectionNodes = activeSections.map( function ( section ) {
 			const container = create( 'div', {
 				class: 'glovario-make-variable__section',
 				'data-section': section.id,
@@ -645,7 +657,7 @@
 		} );
 		// Sections ordered below 100 follow the language fields; the others follow the Free options.
 		const early = sectionNodes.filter( function ( node, index ) {
-			return ( sections[ index ].order || 200 ) < 100;
+			return ( activeSections[ index ].order || 200 ) < 100;
 		} );
 		const late = sectionNodes.filter( function ( node ) {
 			return ! early.includes( node );
@@ -656,13 +668,16 @@
 			role: 'alert',
 		} );
 		error.hidden = true;
+		const createLabel = migration ? i18n.migrationCreate : i18n.create;
 		const submit = create( 'button', {
 			type: 'submit',
 			class: 'button button-primary',
-			text: i18n.create || 'Create',
+			text: createLabel || 'Create',
 		} );
 		const form = create( 'form', { method: 'dialog' }, [
-			create( 'p', { text: i18n.intro || '' } ),
+			create( 'p', {
+				text: ( migration ? i18n.migrationIntro : i18n.intro ) || '',
+			} ),
 			field(
 				'glovario-make-variable-label',
 				i18n.label || 'Label',
@@ -670,9 +685,9 @@
 			),
 			field(
 				'glovario-make-variable-key',
-				i18n.key || 'Key',
+				( migration ? i18n.migrationKey : i18n.key ) || 'Key',
 				key,
-				i18n.keyHelp
+				migration ? null : i18n.keyHelp
 			),
 			field( 'glovario-make-variable-type', i18n.type || 'Type', type ),
 			category
@@ -703,7 +718,7 @@
 			error.textContent = message || i18n.failed;
 			error.hidden = false;
 			submit.disabled = false;
-			submit.textContent = i18n.create || 'Create';
+			submit.textContent = createLabel || 'Create';
 		}
 
 		form.addEventListener( 'submit', function ( event ) {
@@ -723,8 +738,11 @@
 					until: activeUntil.value,
 				},
 			};
+			if ( migration ) {
+				payload.migration = migration;
+			}
 			error.hidden = true;
-			for ( const section of sections ) {
+			for ( const section of activeSections ) {
 				const problem = section.collect
 					? section.collect( payload, context )
 					: null;
@@ -738,6 +756,17 @@
 			submit.textContent = i18n.creating || '…';
 			call( settings.restUrl, payload )
 				.then( function ( result ) {
+					if ( migration ) {
+						afterClose = () => options.onCreated?.( result );
+						render(
+							[
+								create( 'p', { text: i18n.migrationSaved } ),
+								closeButton( i18n.done ),
+							],
+							createLabel
+						);
+						return;
+					}
 					result.insert =
 						'token' === chosen ? result.token : result.shortcode;
 					if ( options.onCreated ) {
@@ -755,7 +784,7 @@
 				} );
 		} );
 
-		render( [ form ] );
+		render( [ form ], migration ? createLabel : undefined );
 		label.focus();
 		label.select();
 	}

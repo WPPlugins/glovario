@@ -54,6 +54,15 @@ final class UsageScanner {
 		return $this->build_index()[ $key ] ?? array();
 	}
 
+	/**
+	 * Find the variable keys with at least one detected reference.
+	 *
+	 * @return array<string, bool> Set of variable keys in use.
+	 */
+	public function used_keys() {
+		return array_fill_keys( array_keys( $this->build_index() ), true );
+	}
+
 	private function build_index() {
 		$variables = $this->all_variables();
 		$by_id     = array();

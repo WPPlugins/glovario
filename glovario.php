@@ -1,8 +1,8 @@
 <?php
 /**
- * Plugin Name:       Glovario – Reusable Site Content
+ * Plugin Name:       Glovario – Global Variables & Shortcodes
  * Description:       Define reusable site content once and render it anywhere with a shortcode or block.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.4
  * Requires PHP:      7.4
  * Author:            BottegaWP
@@ -14,9 +14,9 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'GLOVARIO_VERSION', '1.0.0' );
+define( 'GLOVARIO_VERSION', '1.0.1' );
 define( 'GLOVARIO_PRODUCT_NAME', 'Glovario' );
-define( 'GLOVARIO_DB_VERSION', '4' );
+define( 'GLOVARIO_DB_VERSION', '5' );
 define( 'GLOVARIO_FILE', __FILE__ );
 define( 'GLOVARIO_PATH', plugin_dir_path( __FILE__ ) );
 define( 'GLOVARIO_URL', plugin_dir_url( __FILE__ ) );

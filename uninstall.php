@@ -16,6 +16,9 @@ if ( ! function_exists( 'glovario_uninstall_site' ) ) {
 		global $wpdb;
 
 		wp_clear_scheduled_hook( 'glovario_rule_boundary' );
+		wp_unschedule_hook( 'glovario_expire_migration' );
+		delete_option( 'glovario_migration' );
+		delete_option( 'glovario_migration_last_result' );
 		delete_transient( 'glovario_rule_boundary_checked' );
 
 		if ( '1' !== get_option( 'glovario_delete_on_uninstall', '0' ) ) {

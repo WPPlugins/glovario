@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Glovario – Reusable Site Content 1.0.0\n"
+"Project-Id-Version: Glovario – Global Variables & Shortcodes 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/glovario\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -16,7 +16,7 @@ msgstr ""
 
 #. Plugin Name of the plugin
 #: glovario.php
-msgid "Glovario – Reusable Site Content"
+msgid "Glovario – Global Variables & Shortcodes"
 msgstr ""
 
 #. Description of the plugin
@@ -2653,4 +2653,897 @@ msgstr ""
 #: blocks/site-variable/block.json
 msgctxt "block description"
 msgid "Display the current value of a Glovario variable."
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:473
+msgid ""
+"A save failed or altered the reviewed content. This batch was rolled back."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:71
+msgid "Active"
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:504
+msgid "Another migration request is running. Please try again."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:278
+msgid ""
+"Apply will import variables and convert only reviewed references. Back up "
+"your site before continuing."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:278
+msgid ""
+"Apply will import variables only. Reference examples are informational; no "
+"posts will be changed."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:64
+msgid "Choose a source"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:291
+msgid "Clear migration record"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:145
+msgid "Compatible"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:279
+msgid "Confirm and start migration"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:347
+msgid "Confirm this action before continuing."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:295
+msgid "Conflicts left unchanged"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:206
+msgid "Convert references"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:193
+msgid ""
+"Convert supported references in native post and page content after review"
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:519
+msgid ""
+"Could not save the recovery snapshot. No changes from this batch were "
+"applied."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:212
+msgid "Create"
+msgstr ""
+
+#. translators: 1: created variables, 2: renamed imports, 3: overwritten variables, 4: updated posts.
+#: src/Admin/MigrationAdmin.php:245
+#, php-format
+msgid "Created: %1$d · Renamed: %2$d · Overwritten: %3$d · Posts updated: %4$d"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:261
+msgid "Destination key"
+msgstr ""
+
+#. translators: 1: eligible references, 2: unchanged or unresolved references, 3: converted references, 4: posts too large to inspect.
+#: src/Admin/MigrationAdmin.php:237
+#, php-format
+msgid ""
+"Eligible references: %1$d · Unresolved: %2$d · Converted: %3$d · Oversized "
+"posts not inspected: %4$d"
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:68
+msgid "Finish or discard the current migration first."
+msgstr ""
+
+#. translators: 1: discovered variables, 2: selected variables, 3: manual review count, 4: key conflicts, 5: skipped items.
+#: src/Admin/MigrationAdmin.php:231
+#, php-format
+msgid ""
+"Found: %1$d · Selected: %2$d · Manual review: %3$d · Key conflicts: %4$d · "
+"Skipped: %5$d"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:321
+msgid "I confirm this action"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:48
+msgid ""
+"Import compatible values from another plugin on this site. Review any "
+"proposed reference changes before applying them. The original plugin data is "
+"never modified."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:205
+msgid "Import variables"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:190 src/Admin/MigrationAdmin.php:213
+msgid "Import with a different key"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:73
+msgid "Inactive"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:143
+msgid "Key already in use"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:141
+msgid "Manual review"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:26 src/Admin/MigrationAdmin.php:44
+msgid "Migration Assistant"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:207
+msgid "Migration complete"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:154
+msgid "No matching variables."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:94
+msgid "No source data was found for this site."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:75
+msgid "Not installed (check for remaining data)"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:116
+msgid ""
+"Only static text and supported inline HTML can be imported. Code, dynamic "
+"behavior, and HTML that cannot be preserved are left for manual review."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:214
+msgid "Overwrite"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:191
+msgid "Overwrite only matching types without alternative values"
+msgstr ""
+
+#. translators: 1: number of posts with eligible references, 2: selected conflict handling.
+#: src/Admin/MigrationAdmin.php:257
+#, php-format
+msgid "Posts with eligible references: %1$d · Conflict strategy: %2$s"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:194
+msgid "Prepare migration preview"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:282
+msgid "Process next batch"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:270
+msgid "Reference examples"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:204
+msgid "Review migration"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:251
+msgid "Scan next batch"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:203
+msgid "Scan references"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:185
+msgid "Select all compatible variables from this source, including other pages"
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:87
+msgid ""
+"Select up to 100 compatible variables per migration. Refresh the list if the "
+"source has changed."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:215
+msgid "Skip"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:261
+msgid "Source key"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:288
+msgid "Start undo"
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:12
+msgid "Static HTML"
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:335
+msgid ""
+"The database tables must support transactions before changes can be applied."
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:511
+msgid "The migration batch failed. Review its progress before retrying."
+msgstr ""
+
+#: src/Migration/Source.php:47
+msgid ""
+"The source data is unreadable, too large, or uses an unrecognized format."
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:529
+msgid ""
+"The source or migration step changed. Refresh the preview before continuing."
+msgstr ""
+
+#: src/Migration/CustomGlobalVariablesSource.php:15
+#: src/Migration/SnippetShortcodesSource.php:15
+msgid "This source uses shared storage. Import is unavailable on multisite."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:209
+msgid "Undo finished"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:208
+msgid "Undo migration"
+msgstr ""
+
+#: src/Domain/TypeRegistry.php:65
+msgid ""
+"Use static inline HTML without scripts, shortcodes, or dynamic placeholders."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:240
+msgid ""
+"Widgets, menus, templates, builder data, and code are not automatically "
+"converted. Check unresolved references before disabling the source plugin."
+msgstr ""
+
+#. translators: 1: importable records, 2: records needing manual review, 3: Glovario variables with saved provenance.
+#: src/Admin/MigrationAdmin.php:134
+#, php-format
+msgid "%1$d importable · %2$d for manual review · %3$d linked in Glovario"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:328
+msgid "Affected posts and pages"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:524
+msgid "Back to preview"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:169 src/Admin/MigrationAdmin.php:323
+#: src/Admin/MigrationAdmin.php:377 src/Admin/MigrationAdmin.php:428
+msgid "Back to sources"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:382
+msgid ""
+"Changes are processed in batches. If interrupted, return here to continue."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:291
+msgid "Conversion complete"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:319 src/Admin/MigrationAdmin.php:327
+msgid "Eligible references"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:513
+msgid "Existing variables marked Overwrite in the preview will be replaced."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:374
+msgid "Import variables only"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:330
+msgid "Linked variables"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:370
+msgid "Migrate variables and references"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:401
+msgid "Next steps"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:509
+msgid "No posts or pages will be changed."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:362
+msgid "No references were found in the content scanned."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:124
+msgid "Not installed"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:154
+msgid "Other supported sources without data"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:395
+msgid "Posts and pages updated"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:319
+msgid "Posts scanned"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:365
+msgid ""
+"Recommended: migrate variables and references together. Import only the "
+"variables if you prefer to convert the references later."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:394
+msgid "References converted"
+msgstr ""
+
+#. translators: %d: total references not converted.
+#: src/Admin/MigrationAdmin.php:406
+#, php-format
+msgid "References left unchanged: %d"
+msgstr ""
+
+#. translators: 1: references to convert, 2: affected posts and pages.
+#: src/Admin/MigrationAdmin.php:507
+#, php-format
+msgid "References to convert: %1$d · Posts and pages: %2$d"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:362
+msgid "References were found, but none can be converted automatically."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:77
+msgid "Result"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:140
+msgid "Review source data"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:77
+msgid "Select variables"
+msgstr ""
+
+#. translators: 1: variables skipped, 2: unresolved references, 3: posts too large to inspect.
+#: src/Admin/MigrationAdmin.php:337
+#, php-format
+msgid ""
+"Skipped variables: %1$d · Unresolved references: %2$d · Oversized posts not "
+"inspected: %3$d"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:93
+msgid "Sources with data"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:276
+msgid ""
+"The preview checks where the selected variables are used. You choose whether "
+"to update the references after reviewing it."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:515
+msgid "The source plugin and its data will remain unchanged."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:386 src/Admin/MigrationAdmin.php:426
+msgid "Undo conversion"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:291 src/Admin/MigrationAdmin.php:393
+msgid "Variables imported"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:330
+msgid "Variables to import"
+msgstr ""
+
+#. translators: %d: variable records that will be imported or overwritten.
+#: src/Admin/MigrationAdmin.php:501
+#, php-format
+msgid "Variables to import: %d"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:97
+msgid "View last result"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:333
+msgid "What stays unchanged"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:543
+msgid "Existing variables will not be overwritten."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:292
+msgid "Undo import"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:532
+msgid "Source plugin"
+msgstr ""
+
+#. translators: %d: maximum selection size.
+#: src/Migration/MigrationAssistant.php:223
+#, php-format
+msgid ""
+"Select up to %d compatible variables per migration. Refresh the list if the "
+"source has changed."
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:765
+msgid ""
+"This migration is too large to recover safely. Select fewer variables and "
+"try again."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:285
+msgid ""
+"Different key: import the source value under a new key. If you convert "
+"references, those references use the new key."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:280
+msgid "Examples for existing variables"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:282
+msgid "If Glovario already has a variable called phone:"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:414
+msgid ""
+"Imports the variables shown above and replaces the eligible references in "
+"the scanned content with Glovario references. Unresolved references are left "
+"as they are; keep the source plugin active if they still need it."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:418
+msgid ""
+"Only the eligible references are converted. The values already imported into "
+"Glovario are not imported again or changed."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:286
+msgid ""
+"Overwrite: replace the phone value only if its type matches and it has no "
+"alternative values. Existing Glovario references to phone will show the new "
+"value too."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:205
+msgid ""
+"Rows marked Manual review can’t be selected. Nothing is imported or replaced "
+"for those rows. Keep the source plugin active wherever its original "
+"references are still used."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:284
+msgid ""
+"Skip: keep the current phone value. References from the source plugin are "
+"not converted for this item."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:316
+msgid ""
+"The key or value is not compatible. Check for duplicate or invalid keys, "
+"then recreate the value manually if needed."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:420
+msgid ""
+"The selected variables can be imported, but no eligible references will be "
+"changed."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:308
+msgid ""
+"The source treats this as literal text, not HTML. Recreate it as a Text "
+"variable to keep it literal, then update the original references manually."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:306
+msgid ""
+"This is a reusable Blocks layout, not a text variable. Rebuild it as a "
+"synced pattern or move only its static text into Glovario, then update the "
+"original references manually."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:314
+msgid ""
+"This markup cannot be preserved as safe inline HTML. Use supported inline "
+"formatting, or rebuild the snippet with WordPress blocks. Scripts, embeds, "
+"and forms are not imported."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:310
+msgid ""
+"This snippet is disabled, restricted, or uses source-specific settings or "
+"content. Review it in the source plugin and recreate its display behavior "
+"before replacing any references."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:312
+msgid ""
+"This value contains a shortcode or placeholder. Review what it displays, "
+"then save an equivalent static value or recreate its dynamic behavior "
+"manually."
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:281
+msgid ""
+"This operation can no longer be undone. Go back to the source plugins to "
+"start again."
+msgstr ""
+
+#. translators: %s: date and time after which the operation cannot be undone.
+#: src/Admin/MigrationAdmin.php:473
+#, php-format
+msgid ""
+"You can undo this operation until %s, unless a newer operation replaces it."
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:44
+msgid ""
+"Already using another plugin for variables or snippets? Import compatible "
+"values into Glovario without an export file. You can also preview and "
+"replace their references in posts and pages."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:372
+msgid ""
+"Glovario checks posts and pages automatically. Nothing changes until you "
+"confirm the preview."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:626
+msgid ""
+"Glovario leaves items alone if they changed later, are in use, or cannot be "
+"restored safely."
+msgstr ""
+
+#. translators: %s: original plugin name.
+#: src/Admin/MigrationAdmin.php:712
+#, php-format
+msgid ""
+"Glovario will put the original references back in the affected posts and "
+"pages. Those places will use %s again. Make sure that plugin is active and "
+"still has the values you want to show."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:706
+msgid ""
+"Glovario will remove variables added by this import and put back any "
+"Glovario values it replaced. It will keep new variables that are already in "
+"use."
+msgstr ""
+
+#. translators: %s: original plugin name.
+#: src/Admin/MigrationAdmin.php:754
+#, php-format
+msgid ""
+"Glovario will replace the listed shortcodes or other references from %s with "
+"Glovario shortcodes. Glovario will then display the content in those places "
+"on your site."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:566
+msgid "How to proceed"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:43
+msgid "Import from another plugin"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:602
+msgid "Imported variable removed"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:596
+msgid "Imported variables removed"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:634
+msgid "Item"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:597
+msgid "Items left unchanged"
+msgstr ""
+
+#: src/Admin/TransferAdmin.php:45
+msgid "Open the Migration Assistant"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:589
+msgid ""
+"Open the content in its editor and check how the original reference works. "
+"Create or choose a Glovario variable, then replace the reference by hand if "
+"it behaves the same way."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:600
+msgid "Original references restored"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:594
+msgid "Posts and pages restored"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:78 src/Admin/MigrationAdmin.php:330
+#: src/Admin/MigrationAdmin.php:665
+msgid "Preview reference conversion"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:595
+msgid "Previous variable values restored"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:536
+msgid "References not converted"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:581
+msgid ""
+"Run the preview again to check the latest content, or open this item to "
+"replace the reference yourself."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:419
+msgid ""
+"Saves the variables without changing any posts or pages. The original "
+"references still use the source plugin."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:538
+msgid ""
+"The list is limited to references Glovario could identify and report in the "
+"content it scanned."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:629
+msgid "The totals include items not shown in this list."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:621
+msgid "Undo details"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:757
+msgid ""
+"You can undo this from the result screen to put the original references back."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:623
+msgid ""
+"Your imported variables are still in Glovario. Only the references changed "
+"by this conversion were eligible for restoration."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:718
+msgid ""
+"Your later edits and the data saved in the original plugin stay as they are."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:101
+msgid ""
+"Already imported some variables? On their original plugin’s card, choose "
+"Convert imported variables. You will see a preview before any references "
+"change."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:740
+msgid "Convert imported variables"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:628
+msgid "Create variable manually"
+msgstr ""
+
+#: src/Migration/MigrationAssistant.php:248
+msgid ""
+"Enter a plain-text replacement without HTML, shortcodes, or placeholders."
+msgstr ""
+
+#. translators: %s: date and time of the previous operation.
+#: src/Admin/MigrationAdmin.php:885
+#, php-format
+msgid ""
+"Glovario keeps one undo at a time. If you apply new changes, you will no "
+"longer be able to undo the operation from %s. Its variables and page changes "
+"will stay in place. Do you want to proceed?"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:715
+msgid "Go to Plugins"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:657
+msgid "Not restored; no changes made"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:660
+msgid "Page edited after conversion; the newer content was kept."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:655
+msgid "Previous Glovario value restored"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:879
+msgid "Previous migration:"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:664
+msgid ""
+"The Glovario variable changed after import; its current value and rules were "
+"kept."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:663
+msgid "The imported variable was removed or replaced; nothing was restored."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:665
+msgid "The new Glovario variable is still in use, so it was not removed."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:661
+msgid "This content cannot be edited right now; it was not restored."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:662
+msgid "This content no longer exists; nothing was restored."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:595
+msgid ""
+"This variable is already linked. Choose Convert imported variables to scan "
+"the references again."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:489
+msgid ""
+"To convert them later, choose Convert imported variables on the original "
+"plugin’s card. You do not need to import them again."
+msgstr ""
+
+#. translators: %s: original plugin name.
+#: src/Migration/MigrationAssistant.php:115
+#, php-format
+msgid ""
+"Undo is paused. Activate %s before restoring its references. No new changes "
+"were made."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:920
+msgid ""
+"Variable saved and linked. Choose Convert imported variables to preview the "
+"remaining references."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:695
+msgid "Cannot be imported automatically"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "Changes planned on undo"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "Action on undo"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "Restore original references"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "Restore previous Glovario value"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "Remove imported variable"
+msgstr ""
+
+#: src/Editor/SelectionVariables.php:624
+msgid ""
+"Create a replacement for this variable. No pages will change until you "
+"review and confirm the reference conversion."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:77 src/Migration/MigrationAssistant.php:152
+msgid "Finish undoing the previous migration before continuing here."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:478
+msgid "More of your selected variables can now be migrated."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:481
+msgid "More references can now be converted."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:476
+msgid ""
+"Preview updated after undoing the previous migration. Your selection and "
+"settings were kept."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:203
+msgid "Previous migration"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:82
+msgid "Refresh preview"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:80 src/Migration/MigrationAssistant.php:484
+msgid "Refresh the preview after undoing the previous migration."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:978
+msgid "Review the previous migration (opens in a new window)"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:206
+msgid "This migration is no longer available to review or undo."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:738
+msgid ""
+"This variable can be imported automatically. Choose it on the source "
+"plugin’s card."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "Back to variable selection"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "What happens if I undo this?"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "Glovario will leave the imported variables unchanged."
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "Value applied by migration"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "Value to restore"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php
+msgid "No text to preview"
 msgstr ""

@@ -46,12 +46,15 @@ final class Migrator {
 			value longtext NOT NULL,
 			description text NULL,
 			category_id bigint(20) unsigned NULL,
+			migration_source varchar(24) NULL,
+			migration_origin text NULL,
 			created_at datetime NOT NULL,
 			updated_at datetime NOT NULL,
 			PRIMARY KEY  (id),
 			UNIQUE KEY variable_key (variable_key),
 			KEY type (type),
-			KEY category_id (category_id)
+			KEY category_id (category_id),
+			KEY migration_source (migration_source)
 		) {$charset};";
 
 		dbDelta( $sql );

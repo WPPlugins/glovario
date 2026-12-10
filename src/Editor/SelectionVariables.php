@@ -7,6 +7,8 @@ use Glovario\Domain\VariableKey;
 use Glovario\Locale\LocaleCatalog;
 use Glovario\Locale\LocaleManager;
 use Glovario\Migration\ContentConversionService;
+use Glovario\Migration\MigrationAssistant;
+use Glovario\Migration\Source;
 use Glovario\Repository\CategoryRepository;
 use Glovario\Repository\RuleRepository;
 use Glovario\Repository\VariableRepository;
@@ -30,14 +32,16 @@ final class SelectionVariables {
 	private $locales;
 	private $categories;
 	private $conversion;
+	private $migration;
 
-	public function __construct( VariableRepository $variables, TypeRegistry $types, RuleRepository $rules, LocaleManager $locales, ?CategoryRepository $categories = null, ?ContentConversionService $conversion = null ) {
+	public function __construct( VariableRepository $variables, TypeRegistry $types, RuleRepository $rules, LocaleManager $locales, ?CategoryRepository $categories = null, ?ContentConversionService $conversion = null, ?MigrationAssistant $migration = null ) {
 		$this->variables  = $variables;
 		$this->types      = $types;
 		$this->rules      = $rules;
 		$this->locales    = $locales;
 		$this->categories = $categories ? $categories : new CategoryRepository();
 		$this->conversion = $conversion ? $conversion : new ContentConversionService();
+		$this->migration  = $migration;
 	}
 
 	public function register() {
@@ -157,6 +161,29 @@ final class SelectionVariables {
 						'type'    => 'object',
 						'default' => array(),
 					),
+					'migration'    => array(
+						'type' => 'object',
+						'additionalProperties' => false,
+						'required' => array( 'id', 'step', 'identifier', 'signature' ),
+						'properties' => array(
+							'id' => array(
+								'type' => 'string',
+								'maxLength' => 36,
+							),
+							'step' => array(
+								'type' => 'string',
+								'maxLength' => 64,
+							),
+							'identifier' => array(
+								'type' => 'string',
+								'maxLength' => 60,
+							),
+							'signature' => array(
+								'type' => 'string',
+								'maxLength' => 64,
+							),
+						),
+					),
 				),
 			)
 		);
@@ -213,6 +240,30 @@ final class SelectionVariables {
 	 * @return \WP_REST_Response|\WP_Error
 	 */
 	public function create( $request ) {
+		$manual = $request->get_param( 'migration' );
+		if ( null === $manual ) {
+			return $this->create_variable( $request );
+		}
+		if ( ! $this->migration || ! is_array( $manual ) ) {
+			return new \WP_Error( 'migration_unavailable', __( 'The source or migration step changed. Refresh the preview before continuing.', 'glovario' ), array( 'status' => 400 ) );
+		}
+		$result = $this->migration->with_manual_origin(
+			$manual['id'] ?? '',
+			$manual['step'] ?? '',
+			$manual['identifier'] ?? '',
+			$manual['signature'] ?? '',
+			(string) $request->get_param( 'key' ),
+			function ( $origin ) use ( $request ) {
+				return $this->create_variable( $request, $origin );
+			}
+		);
+		if ( is_wp_error( $result ) && ! $result->get_error_data() ) {
+			$result->add_data( array( 'status' => 400 ) );
+		}
+		return $result;
+	}
+
+	private function create_variable( $request, $origin = array() ) {
 		$label = sanitize_text_field( (string) $request->get_param( 'label' ) );
 		$raw   = (string) $request->get_param( 'value' );
 		$type  = sanitize_key( (string) $request->get_param( 'type' ) );
@@ -259,6 +310,9 @@ final class SelectionVariables {
 		}
 
 		foreach ( array_filter( array( $raw, $translation ? $translation['value'] : null, $schedule ? $schedule['value'] : null ), 'is_string' ) as $value ) {
+			if ( $origin && ! $this->is_manual_value( $value ) ) {
+				return new \WP_Error( 'migration_manual_value', __( 'Enter a plain-text replacement without HTML, shortcodes, or placeholders.', 'glovario' ), array( 'status' => 400 ) );
+			}
 			$valid = $this->types->validate( $value, $type );
 			if ( is_wp_error( $valid ) ) {
 				$valid->add_data( array( 'status' => 400 ) );
@@ -293,6 +347,19 @@ final class SelectionVariables {
 			$payload->add_data( array( 'status' => 400 ) );
 			return $payload;
 		}
+		if ( $origin ) {
+			// A link to a source plugin is scoped to the current site.
+			if ( '' === trim( $payload['variable']['value'] ) ) {
+				return new \WP_Error( 'migration_manual_value', __( 'Enter a plain-text replacement without HTML, shortcodes, or placeholders.', 'glovario' ), array( 'status' => 400 ) );
+			}
+			unset( $payload['network'] );
+			$payload['variable'] = array_merge( $payload['variable'], $origin );
+			foreach ( array_merge( array( $payload['audience']['value'] ?? '' ), (array) ( $payload['translations'] ?? array() ) ) as $value ) {
+				if ( ! $this->is_manual_value( $value ) ) {
+					return new \WP_Error( 'migration_manual_value', __( 'Enter a plain-text replacement without HTML, shortcodes, or placeholders.', 'glovario' ), array( 'status' => 400 ) );
+				}
+			}
+		}
 
 		/**
 		 * Short-circuits storing the variable as a site variable, for example to create a
@@ -303,7 +370,7 @@ final class SelectionVariables {
 		 * @param array                $payload  Validated payload.
 		 * @param \WP_REST_Request     $request  Original request.
 		 */
-		$stored = apply_filters( 'glovario_selection_variable_pre_insert', null, $payload, $request );
+		$stored = $origin ? null : apply_filters( 'glovario_selection_variable_pre_insert', null, $payload, $request );
 		if ( null !== $stored ) {
 			if ( is_wp_error( $stored ) ) {
 				$stored->add_data( array( 'status' => 400 ) );
@@ -345,7 +412,11 @@ final class SelectionVariables {
 				$rule['variable_id']       = $variable['id'];
 				$rule['alternative_value'] = $this->types->sanitize( $rule['alternative_value'], $type );
 				$rule['enabled']           = 1;
-				$this->rules->save( $rule );
+				$stored_rule = $this->rules->save( $rule );
+				if ( $origin && is_wp_error( $stored_rule ) ) {
+					$stored_rule->add_data( array( 'status' => 400 ) );
+					return $stored_rule;
+				}
 			}
 			do_action( 'glovario_after_rule_change', $variable['id'], 'rule_created' );
 		}
@@ -378,6 +449,10 @@ final class SelectionVariables {
 		 * @param \WP_REST_Request $request  Original request.
 		 */
 		return new \WP_REST_Response( apply_filters( 'glovario_selection_variable_response', $response, $variable, $request ), 201 );
+	}
+
+	private function is_manual_value( $value ) {
+		return strlen( $value ) <= Source::MAX_VALUE_BYTES && ! preg_match( '~<\s*[!?a-z/]|\[[^\[\]]*\]|\{\{|%%|\$\$~i', $value );
 	}
 
 	/**
@@ -558,6 +633,10 @@ final class SelectionVariables {
 				'button'         => __( 'Make variable', 'glovario' ),
 				'title'          => __( 'Make a Site Variable', 'glovario' ),
 				'intro'          => __( 'The selected text becomes a reusable variable and is replaced here with a reference to it (shortcode or token). Edit the variable once to update it everywhere.', 'glovario' ),
+				'migrationIntro' => __( 'Create a replacement for this variable. No pages will change until you review and confirm the reference conversion.', 'glovario' ),
+				'migrationCreate' => __( 'Create variable manually', 'glovario' ),
+				'migrationKey'   => __( 'Key', 'glovario' ),
+				'migrationSaved' => __( 'Variable saved and linked. Choose Convert imported variables to preview the remaining references.', 'glovario' ),
 				'label'          => __( 'Label', 'glovario' ),
 				'key'            => __( 'Key (optional)', 'glovario' ),
 				'keyHelp'        => __( 'Leave empty to generate one from the label.', 'glovario' ),

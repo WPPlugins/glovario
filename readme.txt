@@ -5,7 +5,7 @@ Tags:              global variables, shortcode, reusable content, scheduled cont
 Requires at least: 6.4
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.0
+Stable tag:        1.0.1
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -28,6 +28,14 @@ In Elementor, the tools are available in the Text Editor widget and in Elementor
 = Find and replace repeated text with a preview =
 
 Use **Replace everywhere now** to find exact matches in standard WordPress post and page content. Review each match in context and choose which ones to replace. For text stored inside page builder layouts, use the builder's editing tools.
+
+= Migrate existing global variables and shortcodes =
+
+Already using another plugin for variables or reusable snippets? Open **Glovario → Migration Assistant** (also linked from **Import / Export**). Choose compatible variables and preview which ones will be added, skipped, or overwritten, as well as which shortcode references can be converted. Migrate the variables and references together, or import the variables first and convert references later without reimporting.
+
+The assistant supports static text and simple inline HTML such as links, bold text, and emphasis. It flags incompatible items for manual review and does not run code or deactivate the original plugin.
+
+Open **View last result** in the assistant to review what undo would do. If an import overwrote a variable, compare the value applied by the migration with the value Glovario would restore. Undo is available for the latest operation for seven days, subject to checks that protect later edits.
 
 = Schedule holiday hours, promotions, and images =
 
@@ -113,6 +121,10 @@ No. Variables are reusable site content and can be visible on the front end. The
 
 JSON. An export contains your variables, their categories, scheduled and language values, and image references; importing it into another site recreates missing categories and finds the same images in that site's Media Library. Every file is fully validated before anything is written, and a preview shows what would change.
 
+= Can I import variables and snippets from another plugin? =
+
+Yes, if its stored data is supported. Open **Glovario → Migration Assistant** to see available sources and review what can be imported. Native post and page references can be converted after a preview. Builder fields, widgets, dynamic code, and complex markup need manual review. Keep the original plugin active until you have checked the migrated pages and resolved remaining references.
+
 = What happens if my site uses more than two languages? =
 
 Glovario is built for bilingual sites: it handles a default language and one second language, and no more. On a site with more languages, variables cannot have a value for the others; visitors in those languages see each variable's default value, and a red notice in the admin names your multilingual plugin and lists the languages concerned. The plugin is still useful there for content that does not change with the language, such as addresses, phone numbers, and email addresses.
@@ -142,6 +154,8 @@ Locale Settings reports every detected provider, raw and normalized locale mappi
 5. Manage shared values by category and copy a shortcode or token from the list.
 6. Set holiday hours for a date range or enter an alternative value for Italian.
 7. Use the built-in language switcher to show visitors the value for their selected language.
+8. Import and export Glovario variables as JSON, or use the Migration Assistant to bring in compatible variables and snippets from another plugin without an export file.
+9. Review what will change, then choose whether to import just the variables or also convert supported shortcode references in posts and pages.
 
 == Privacy and external services ==
 
@@ -150,6 +164,14 @@ Glovario does not implement telemetry, remote notices, or background calls to ex
 When an administrator enables Standalone mode and a visitor chooses a language, the chosen language code is stored for one year in the first-party, HTTP-only, SameSite=Lax `glovario_locale` preference cookie. No visitor data is sent to an external service by the language switcher.
 
 == Changelog ==
+
+= 1.0.1 =
+
+* Added Migration Assistant in the Free edition to import compatible variables and static snippets, review conflicts, and optionally convert supported references.
+* Added undo for recent migrations, with safeguards for later edits.
+* Added value previews to the previous migration summary and a way to return from a preview to the variable selection without starting over.
+* Added saved source information, so references can be converted later without importing the same variables again.
+* Added a Static HTML variable type for simple inline formatting and links.
 
 = 1.0.0 =
 

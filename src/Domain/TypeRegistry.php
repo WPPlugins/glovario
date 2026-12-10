@@ -9,6 +9,7 @@ final class TypeRegistry {
 		$types = array(
 			'text'      => array( 'label' => __( 'Text', 'glovario' ) ),
 			'multiline' => array( 'label' => __( 'Multiline text', 'glovario' ) ),
+			'html'      => array( 'label' => __( 'Static HTML', 'glovario' ) ),
 			'url'       => array( 'label' => __( 'URL', 'glovario' ) ),
 			'email'     => array( 'label' => __( 'Email', 'glovario' ) ),
 			'number'    => array( 'label' => __( 'Number', 'glovario' ) ),
@@ -31,6 +32,9 @@ final class TypeRegistry {
 
 	public function sanitize( $value, $type ) {
 		switch ( $type ) {
+			case 'html':
+				$value = self::static_html( (string) $value );
+				break;
 			case 'multiline':
 				$value = sanitize_textarea_field( $value );
 				break;
@@ -57,6 +61,9 @@ final class TypeRegistry {
 		if ( ! $this->exists( $type ) ) {
 			return new \WP_Error( 'invalid_type', __( 'Select a supported variable type.', 'glovario' ) );
 		}
+		if ( 'html' === $type && ! self::valid_static_html( (string) $value ) ) {
+			return new \WP_Error( 'invalid_html', __( 'Use static inline HTML without scripts, shortcodes, or dynamic placeholders.', 'glovario' ) );
+		}
 		if ( 'url' === $type && '' !== $value && ! wp_http_validate_url( $value ) ) {
 			return new \WP_Error( 'invalid_url', __( 'Enter a valid HTTP or HTTPS URL.', 'glovario' ) );
 		}
@@ -70,6 +77,103 @@ final class TypeRegistry {
 			return new \WP_Error( 'invalid_image', __( 'Choose an image from the Media Library.', 'glovario' ) );
 		}
 		return apply_filters( 'glovario_validate_variable_value', true, $value, $type );
+	}
+
+	public static function static_html( $value ) {
+		$clean = wp_kses(
+			$value,
+			array(
+				'a'      => array(
+					'href'   => true,
+					'title'  => true,
+					'rel'    => true,
+					'target' => true,
+				),
+				'abbr'   => array( 'title' => true ),
+				'b'      => array(),
+				'br'     => array(),
+				'em'     => array(),
+				'i'      => array(),
+				'mark'   => array(),
+				's'      => array(),
+				'small'  => array(),
+				'span'   => array(),
+				'strong' => array(),
+				'sub'    => array(),
+				'sup'    => array(),
+				'u'      => array(),
+			),
+			array( 'http', 'https', 'mailto', 'tel' )
+		);
+		$links = new \WP_HTML_Tag_Processor( $clean );
+		while ( $links->next_tag( 'A' ) ) {
+			$rel = $links->get_attribute( 'rel' );
+			$target = $links->get_attribute( 'target' );
+			$tokens = is_string( $rel ) ? preg_split( '/[\x09\x0A\x0C\x0D ]+/', strtolower( $rel ), -1, PREG_SPLIT_NO_EMPTY ) : array();
+			$safe_rel = null === $rel || ( $tokens && ! array_diff( $tokens, array( 'noopener', 'noreferrer', 'nofollow', 'sponsored', 'ugc', 'external' ) ) );
+			if ( ! $safe_rel ) {
+				$links->remove_attribute( 'rel' );
+			}
+			// A new tab must not be able to access the originating window.
+			$target_name = is_string( $target ) ? strtolower( $target ) : '';
+			$safe_target = '_self' === $target_name || ( '_blank' === $target_name && $safe_rel && array_intersect( $tokens, array( 'noopener', 'noreferrer' ) ) );
+			if ( null !== $target && ! $safe_target ) {
+				$links->remove_attribute( 'target' );
+			}
+		}
+		return $links->get_updated_html();
+	}
+
+	public static function valid_static_html( $value ) {
+		return ! preg_match( '~<\s*[!?]|(?:\[\[?/?[a-z][\w-]*(?:\s|/|\]))|\{\{|%%|\$\$~i', $value )
+			&& self::html_comparison( self::static_html( $value ) ) === self::html_comparison( wp_kses_normalize_entities( $value ) )
+			&& self::balanced_inline_html( $value );
+	}
+
+	/**
+	 * Ignore serialization differences for well-formed links, but never ignore
+	 * attributes being added or removed. WordPress versions can reorder them.
+	 *
+	 * @param string $value HTML to compare, not to render.
+	 * @return string
+	 */
+	public static function html_comparison( $value ) {
+		$attribute = '([a-z][a-z0-9-]*)\s*=\s*("([^"<>]*)"|\x27([^\x27<>]*)\x27)';
+		return preg_replace_callback(
+			'~<a((?:\s+' . $attribute . ')+)\s*>~i',
+			static function ( $match ) use ( $attribute ) {
+				preg_match_all( '~\s+' . $attribute . '~i', $match[1], $parts, PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL );
+				$attrs = array();
+				foreach ( $parts as $part ) {
+					$attrs[] = strtolower( $part[1] ) . '="' . esc_attr( html_entity_decode( $part[3] ?? $part[4], ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) . '"';
+				}
+				sort( $attrs, SORT_STRING );
+				return '<a ' . implode( ' ', $attrs ) . '>';
+			},
+			$value
+		) ?? $value;
+	}
+
+	public static function balanced_inline_html( $value ) {
+		$tags = new \WP_HTML_Tag_Processor( $value );
+		$open = array();
+		while ( $tags->next_tag( array( 'tag_closers' => 'visit' ) ) ) {
+			$tag = $tags->get_tag();
+			if ( 'BR' === $tag ) {
+				continue;
+			}
+			if ( $tags->is_tag_closer() ) {
+				if ( array_pop( $open ) !== $tag ) {
+					return false;
+				}
+			} else {
+				if ( 'A' === $tag && in_array( 'A', $open, true ) ) {
+					return false;
+				}
+				$open[] = $tag;
+			}
+		}
+		return ! $open;
 	}
 
 	/**

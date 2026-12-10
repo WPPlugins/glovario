@@ -13,6 +13,9 @@ final class Renderer {
 
 	public function render( $value, $type, $context = array() ) {
 		switch ( $type ) {
+			case 'html':
+				$output = self::render_static_html( $value, $context );
+				break;
 			case 'multiline':
 				$output = nl2br( esc_html( (string) $value ) );
 				break;
@@ -29,8 +32,21 @@ final class Renderer {
 				$output = esc_html( (string) $value );
 		}
 		$filtered = apply_filters( 'glovario_rendered_value', $output, $value, $type, $context );
+		if ( $filtered === $output ) {
+			return $output;
+		}
+		if ( 'html' === $type ) {
+			return self::render_static_html( $filtered, $context );
+		}
 		// A callback may have added markup: allow only what post content allows.
-		return $filtered === $output ? $output : wp_kses( (string) $filtered, self::allowed_html() );
+		return wp_kses( (string) $filtered, self::allowed_html() );
+	}
+
+	private static function render_static_html( $value, $context ) {
+		$clean = TypeRegistry::static_html( (string) $value );
+		$plain = in_array( $context['source'] ?? '', array( 'token_menu', 'token_excerpt' ), true ) || ! TypeRegistry::balanced_inline_html( $clean );
+		// Encode opening brackets so other rendering passes cannot execute a shortcode.
+		return str_replace( '[', '&#91;', $plain ? esc_html( self::text( $clean, 'html' ) ) : $clean );
 	}
 
 	/**
@@ -62,6 +78,9 @@ final class Renderer {
 	 * @return string
 	 */
 	public static function text( $value, $type ) {
+		if ( 'html' === $type ) {
+			return wp_strip_all_tags( (string) $value );
+		}
 		if ( 'image' !== $type ) {
 			return (string) $value;
 		}
