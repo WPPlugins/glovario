@@ -32,6 +32,38 @@ final class RuleBoundaryScheduler {
 		add_action( 'admin_init', array( $this, 'ensure_scheduled' ) );
 	}
 
+	public static function deactivate( $network_wide ) {
+		wp_clear_scheduled_hook( self::HOOK );
+		if ( ! $network_wide || ! is_multisite() ) {
+			return;
+		}
+
+		$current = get_current_blog_id();
+		$limit   = 100;
+		for ( $offset = 0; ; $offset += $limit ) {
+			$sites = get_sites(
+				array(
+					'fields'       => 'ids',
+					'network_id'   => get_current_network_id(),
+					'site__not_in' => array( $current ),
+					'number'       => $limit,
+					'offset'       => $offset,
+				)
+			);
+			foreach ( $sites as $site ) {
+				switch_to_blog( $site );
+				try {
+					wp_clear_scheduled_hook( self::HOOK );
+				} finally {
+					restore_current_blog();
+				}
+			}
+			if ( count( $sites ) < $limit ) {
+				break;
+			}
+		}
+	}
+
 	public function queue_reschedule() {
 		$this->pending = true;
 	}

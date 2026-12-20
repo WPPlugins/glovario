@@ -14,7 +14,11 @@ final class CustomGlobalVariablesSource extends Source {
 		if ( is_multisite() ) {
 			return new \WP_Error( 'migration_shared_source', __( 'This source uses shared storage. Import is unavailable on multisite.', 'glovario' ) );
 		}
-		$path = WP_CONTENT_DIR . '/custom-global-variables/' . md5( AUTH_KEY ) . '.json';
+		$directory = WP_CONTENT_DIR . '/custom-global-variables';
+		if ( ! defined( 'AUTH_KEY' ) || ! is_string( AUTH_KEY ) || '' === AUTH_KEY ) {
+			return is_dir( $directory ) ? $this->dataset_error() : array();
+		}
+		$path = $directory . '/' . md5( AUTH_KEY ) . '.json';
 		if ( ! file_exists( $path ) ) {
 			return array();
 		}

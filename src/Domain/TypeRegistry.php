@@ -64,7 +64,7 @@ final class TypeRegistry {
 		if ( 'html' === $type && ! self::valid_static_html( (string) $value ) ) {
 			return new \WP_Error( 'invalid_html', __( 'Use static inline HTML without scripts, shortcodes, or dynamic placeholders.', 'glovario' ) );
 		}
-		if ( 'url' === $type && '' !== $value && ! wp_http_validate_url( $value ) ) {
+		if ( 'url' === $type && '' !== $value && ! self::valid_link( $value ) ) {
 			return new \WP_Error( 'invalid_url', __( 'Enter a valid HTTP or HTTPS URL.', 'glovario' ) );
 		}
 		if ( 'email' === $type && '' !== $value && ! is_email( $value ) ) {
@@ -77,6 +77,15 @@ final class TypeRegistry {
 			return new \WP_Error( 'invalid_image', __( 'Choose an image from the Media Library.', 'glovario' ) );
 		}
 		return apply_filters( 'glovario_validate_variable_value', true, $value, $type );
+	}
+
+	private static function valid_link( $value ) {
+		// This value is an href, so validation must not resolve the destination.
+		$parts = wp_parse_url( (string) $value );
+		return ! empty( $parts['host'] )
+			&& ! isset( $parts['user'] )
+			&& in_array( strtolower( $parts['scheme'] ?? '' ), array( 'http', 'https' ), true )
+			&& filter_var( $value, FILTER_VALIDATE_URL );
 	}
 
 	public static function static_html( $value ) {

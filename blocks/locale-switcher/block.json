@@ -1,7 +1,7 @@
 {
   "apiVersion": 3,
   "name": "glovario/locale-switcher",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "title": "Glovario Language Switcher",
   "category": "widgets",
   "icon": "translation",

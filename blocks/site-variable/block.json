@@ -1,7 +1,7 @@
 {
   "apiVersion": 3,
   "name": "glovario/site-variable",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "title": "Site Variable",
   "category": "widgets",
   "icon": "database",

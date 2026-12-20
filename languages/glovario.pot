@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Glovario – Global Variables & Shortcodes 1.0.1\n"
+"Project-Id-Version: Glovario – Global Variables & Shortcodes 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/glovario\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -54,6 +54,11 @@ msgstr ""
 #: src/Admin/TitleEditorIntegration.php:42
 #: src/Admin/TitleEditorIntegration.php:85
 msgid "Select a variable"
+msgstr ""
+
+#: src/Admin/MigrationAdmin.php:540
+#: src/Admin/MigrationAdmin.php:702
+msgid "Action"
 msgstr ""
 
 #: src/Admin/AdminController.php:269 src/Admin/AdminController.php:741
@@ -3546,4 +3551,12 @@ msgstr ""
 
 #: src/Admin/MigrationAdmin.php
 msgid "No text to preview"
+msgstr ""
+
+#. translators: Glovario is the product name; do not translate it.
+#: src/Database/Migrator.php:36
+msgid ""
+"Glovario could not prepare its database tables. Ask your host to allow the "
+"WordPress database user to create and alter tables and indexes, then try "
+"again."
 msgstr ""

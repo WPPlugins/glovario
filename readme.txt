@@ -5,7 +5,7 @@ Tags:              global variables, shortcode, reusable content, scheduled cont
 Requires at least: 6.4
 Tested up to:      7.2
 Requires PHP:      7.4
-Stable tag:        1.0.1
+Stable tag:        1.0.2
 License:           GPLv2 or later
 License URI:       https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -164,6 +164,14 @@ Glovario does not implement telemetry, remote notices, or background calls to ex
 When an administrator enables Standalone mode and a visitor chooses a language, the chosen language code is stored for one year in the first-party, HTTP-only, SameSite=Lax `glovario_locale` preference cookie. No visitor data is sent to an external service by the language switcher.
 
 == Changelog ==
+
+= 1.0.2 =
+* Checks that Glovario database tables and indexes are ready before completing setup. Previously incomplete upgrades can recover after database permissions are restored.
+* Runs schema recovery once per site at a time, even when requests arrive together.
+* Keeps the Migration Assistant available on sites without a configured authentication key.
+* Allows HTTP and HTTPS variable links to internal destinations and imports them without a server-side DNS lookup.
+* Clears scheduled variable change events on subsites when the plugin is deactivated across a network.
+* Corrects Italian current-date formatting on servers without PHP Intl.
 
 = 1.0.1 =
 

@@ -229,7 +229,18 @@ final class BuiltinVariables {
 			}
 		}
 
-		return wp_date( self::fallback_date_format( $date_format, $locale ), $timestamp, $timezone );
+		return self::fallback_date( $date_format, $locale, $timestamp, $timezone );
+	}
+
+	private static function fallback_date( $date_format, $locale, $timestamp, $timezone ) {
+		$date = wp_date( self::fallback_date_format( $date_format, $locale ), $timestamp, $timezone );
+		// Italian month and weekday names begin with ASCII letters. WordPress's
+		// Italian language pack capitalizes months, unlike the usual date style.
+		return 'short' !== $date_format && is_string( $date ) && self::is_italian_locale( $locale ) ? strtolower( $date ) : $date;
+	}
+
+	private static function is_italian_locale( $locale ) {
+		return 1 === preg_match( '/^it(?:[_-]|$)/i', $locale );
 	}
 
 	private static function fallback_date_format( $date_format, $locale ) {
@@ -243,7 +254,7 @@ final class BuiltinVariables {
 			return str_replace( 'F', 'M', $long );
 		}
 		if ( 'full' === $date_format ) {
-			return 'l, ' . $long;
+			return ( self::is_italian_locale( $locale ) ? 'l ' : 'l, ' ) . $long;
 		}
 
 		$locale_parts = preg_split( '/[_-]/', strtoupper( $locale ) );
